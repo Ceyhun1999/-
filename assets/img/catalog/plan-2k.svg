@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="560" height="340" fill="#fff"/>
+<rect x="10" y="10" width="200" height="200" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="110.0" y="116.0" text-anchor="middle" font-size="18" fill="#586058">Комната</text>
+<rect x="210" y="10" width="180" height="200" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="300.0" y="116.0" text-anchor="middle" font-size="18" fill="#586058">Комната</text>
+<rect x="390" y="10" width="160" height="200" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="470.0" y="116.0" text-anchor="middle" font-size="18" fill="#586058">Кухня</text>
+<rect x="10" y="210" width="140" height="120" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="80.0" y="276.0" text-anchor="middle" font-size="18" fill="#586058">Санузел</text>
+<rect x="150" y="210" width="400" height="120" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="350.0" y="276.0" text-anchor="middle" font-size="18" fill="#586058">Прихожая</text>
+<rect x="70" y="204" width="60" height="12" fill="#f3f4ef"/>
+<rect x="260" y="204" width="60" height="12" fill="#f3f4ef"/>
+<rect x="430" y="204" width="60" height="12" fill="#f3f4ef"/>
+<rect x="144" y="240" width="12" height="50" fill="#f3f4ef"/>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "_note": "Фото каталога (objects/newbuildings/complex/houses). Восстановлены из ранних версий проекта; источники и лицензии — как в первоначальном assets/img/photos/credits.json. PLACEHOLDER: в рабочей версии фото объектов придут из CRM BISHOP и админки.",
+  "block-balconies": {"author": "Timur Seyfelmlyukov", "license": "Unsplash License", "source": "https://unsplash.com/photos/KZCSeoaYGRA"},
+  "house-white": {"author": "Redd Angelo", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:White-house-spring_(Unsplash).jpg"},
+  "house-lilac": {"author": "Frøy Hamstad", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:White_house_(Unsplash).jpg"},
+  "interior-living": {"author": "Shixart1985", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg"},
+  "nb-hero": {"author": "предоставлено владельцем проекта («Современный жилой комплекс на закате.png»)", "license": "не установлена"},
+  "plan-*.svg": {"author": "Jeywa Studio", "license": "схемы-иллюстрации, не чертежи"}
+}

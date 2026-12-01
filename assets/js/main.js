@@ -19,6 +19,8 @@ function initMenu() {
     $('[data-menu-icon="close"]', btn).hidden = !open;
     $('[data-menu-label]', btn).textContent = open ? 'Закрыть меню' : 'Открыть меню';
     document.documentElement.style.overflow = open ? 'hidden' : '';
+    // при открытом меню убираем плашки, которые перекрывают низ меню (cookie, «Есть вопрос?», кнопка звонка)
+    document.documentElement.classList.toggle('is-menu-open', open);
     const fab = $('[data-fab]');
     if (fab) fab.classList.toggle('is-menu-open', open);
     // фон недоступен с клавиатуры, пока открыто меню
@@ -153,16 +155,15 @@ function initSearch() {
     }
     err.classList.add('hidden');
     form.elements.price_to.removeAttribute('aria-invalid');
-    const dialog = $('[data-stub-dialog]');
-    const chosen = ['type', 'district', 'rooms']
-      .map((n) => form.elements[n])
-      .filter((el) => el.value)
-      .map((el) => el.selectedOptions[0].textContent.trim());
-    if (from) chosen.push(`от ${from.toLocaleString('ru-RU')} ₽`);
-    if (to) chosen.push(`до ${to.toLocaleString('ru-RU')} ₽`);
-    $('[data-stub-title]', dialog).textContent = 'Каталог объектов';
-    $('[data-stub-text]', dialog).textContent = `Каталог с фильтрами и данными из CRM BISHOP подключим на этапе 2. ${chosen.length ? `Ваш запрос: ${chosen.join(', ')}.` : 'Сейчас будут показаны все объекты.'}`;
-    openDialog(dialog, form.querySelector('[type="submit"]'));
+    // Поиск ведёт в каталог с теми же параметрами (каталог читает их из адреса)
+    const t = form.elements.type.value;
+        const q = new URLSearchParams();
+    if (t) q.set('type', t);
+    if (form.elements.district.value) q.set('district', form.elements.district.value);
+    if (form.elements.rooms.value) q.set('rooms', form.elements.rooms.value);
+    if (from) q.set('price_from', from);
+    if (to) q.set('price_to', to);
+    window.location.assign(`objects.html${q.toString() ? `?${q}` : ''}`);
   });
 }
 
@@ -303,7 +304,7 @@ function initLeadForms() {
       const data = Object.fromEntries(new FormData(form));
       data.page = location.pathname;
       // Этап 2: POST /api/leads → админка + MAX. Здесь — только демонстрация состояния.
-      const ti = $('[data-lead-intent]', success); if (ti) ti.textContent = data.intent || 'Консультация';
+      const ti = $('[data-lead-intent]', success); if (ti) ti.textContent = (data.intent || 'Консультация') + (data.object ? ` — ${data.object}` : '');
       form.hidden = true;
       success.classList.remove('hidden');
       success.focus();
@@ -338,6 +339,10 @@ function initIntents() {
     const menuBtn = $('[data-menu-toggle]');
     if (menuBtn?.getAttribute('aria-expanded') === 'true') menuBtn.click();
     const form = $('[data-lead-form="modal"]', modal);
+    // Объект или квартира, о которой заявка (страницы каталога): уходит скрытым полем object
+    let obj = $('input[name="object"]', form);
+    if (!obj) { obj = document.createElement('input'); obj.type = 'hidden'; obj.name = 'object'; form.prepend(obj); }
+    obj.value = a.dataset.intentObject || '';
     const radio = $(`input[name="intent"][value="${intent}"]`, form);
     if (radio) radio.checked = true;
     const title = $('[data-lead-title]', modal);
@@ -426,8 +431,10 @@ function initSky() {
 }
 
 /* ---------- Карточки объектов: галерея по зонам (как на Авито), свайп на телефоне ---------- */
-function initObjGallery() {
-  $$('[data-gallery]').forEach((media) => {
+function initObjGallery(root = document) {
+  $$('[data-gallery]', root).forEach((media) => {
+    if (media.dataset.galleryReady) return;
+    media.dataset.galleryReady = '1';
     const imgs = $$('img', media);
     const segs = $$('.obj-segs i', media);
     const n = imgs.length;
@@ -789,6 +796,9 @@ function initArticle() {
     setTimeout(() => { status.textContent = ''; }, 3000);
   });
 }
+
+// Для страниц каталога (assets/js/catalog.js): карточки рисуются из данных уже после загрузки
+window.PL = { initObjGallery, openDialog };
 
 document.addEventListener('DOMContentLoaded', () => {
   initArticle();

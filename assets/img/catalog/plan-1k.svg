@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="480" height="320" fill="#fff"/>
+<rect x="10" y="10" width="240" height="190" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="130.0" y="111.0" text-anchor="middle" font-size="18" fill="#586058">Комната</text>
+<rect x="250" y="10" width="220" height="190" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="360.0" y="111.0" text-anchor="middle" font-size="18" fill="#586058">Кухня</text>
+<rect x="10" y="200" width="150" height="110" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="85.0" y="261.0" text-anchor="middle" font-size="18" fill="#586058">Санузел</text>
+<rect x="160" y="200" width="310" height="110" fill="#f3f4ef" stroke="#161a17" stroke-width="6"/>
+<text x="315.0" y="261.0" text-anchor="middle" font-size="18" fill="#586058">Прихожая</text>
+<rect x="60" y="194" width="60" height="12" fill="#f3f4ef"/>
+<rect x="300" y="194" width="60" height="12" fill="#f3f4ef"/>
+<rect x="154" y="230" width="12" height="50" fill="#f3f4ef"/>
+</svg>

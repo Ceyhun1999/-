@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Услуги — «Полезные люди», союз риэлторов в Йошкар-Оле</title>
-  <meta name="description" content="Услуги специалистов «Полезных людей» в Йошкар-Оле: подбор и покупка, продажа, ипотека, юридическое сопровождение и страхование.">
+  <title>Объект недвижимости в Йошкар-Оле | «Полезные люди»</title>
+  <meta name="description" content="Подробная информация об объекте: фото, цена, характеристики, расположение и контакты специалиста агентства «Полезные люди».">
   <meta name="robots" content="noindex, nofollow"><!-- демо-стенд: не индексировать -->
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/img/brand/favicon.png" type="image/png" sizes="64x64">
@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/vendor/fancybox/fancybox.css">
 </head>
 <body>
   <a href="#main" class="sr-only z-[60] rounded-ctl bg-graphite px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Перейти к содержимому</a>
@@ -41,18 +42,18 @@
   </div>
   <header class="site-header sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur" data-header>
   <div class="wrap wrap-wide flex h-full items-center gap-6">
-    <a href="index.html" class="flex flex-none items-center" aria-label="Полезные люди, Союз риэлторов — на главную">
-      <img src="assets/img/brand/logo-new.png" alt="Полезные люди, Союз риэлторов" width="978" height="200" class="h-[44px] w-auto sm:h-[50px]">
+    <a href="index.html" class="flex flex-none items-center" aria-label="Полезные люди, Союз риелторов — на главную">
+      <img src="assets/img/brand/logo-new.png" alt="Полезные люди, Союз риелторов" width="978" height="200" class="h-[44px] w-auto sm:h-[50px]">
     </a>
 
     <nav class="ml-auto hidden xl:block" aria-label="Основное меню">
       <ul class="flex items-center gap-5 whitespace-nowrap">
         <li><a class="nav-link" href="index.html">Главная</a></li>
-        <li><a class="nav-link" href="/objects" data-stub="Каталог «Наши объекты»">Наши объекты</a></li>
-        <li><a class="nav-link" href="/novostroyki" data-stub="Раздел «Новостройки»">Новостройки</a></li>
-        <li><a class="nav-link" href="/doma" data-stub="Раздел «Дома»">Дома</a></li>
-        <li><a class="nav-link" href="services.html" aria-current="page">Услуги</a></li>
+        <li><a class="nav-link" href="objects.html" aria-current="page">Наши объекты</a></li>
+        <li><a class="nav-link" href="objects.html?type=new">Новостройки</a></li>
+        <li><a class="nav-link" href="objects.html?type=house">Дома</a></li>
         <li><a class="nav-link" href="team.html">Наша команда</a></li>
+        <li><a class="nav-link" href="about.html">Об агентстве</a></li>
         <li><a class="nav-link" href="blog.html">Блог</a></li>
         <li><a class="nav-link" href="reviews.html">Отзывы</a></li>
       </ul>
@@ -76,11 +77,11 @@
     <nav class="wrap flex min-h-full flex-col py-6" aria-label="Мобильное меню">
       <ul class="divide-y divide-line border-y border-line text-[18px] font-medium">
         <li><a class="block py-4" href="index.html">Главная</a></li>
-        <li><a class="block py-4" href="/objects" data-stub="Каталог «Наши объекты»">Наши объекты</a></li>
-        <li><a class="block py-4" href="/novostroyki" data-stub="Раздел «Новостройки»">Новостройки</a></li>
-        <li><a class="block py-4" href="/doma" data-stub="Раздел «Дома»">Дома</a></li>
-        <li><a class="block py-4" href="services.html" aria-current="page">Услуги</a></li>
+        <li><a class="block py-4" href="objects.html" aria-current="page">Наши объекты</a></li>
+        <li><a class="block py-4" href="objects.html?type=new">Новостройки</a></li>
+        <li><a class="block py-4" href="objects.html?type=house">Дома</a></li>
         <li><a class="block py-4" href="team.html">Наша команда</a></li>
+        <li><a class="block py-4" href="about.html">Об агентстве</a></li>
         <li><a class="block py-4" href="blog.html">Блог</a></li>
         <li><a class="block py-4" href="reviews.html">Отзывы</a></li>
       </ul>
@@ -95,27 +96,135 @@
 
 
   <main id="main">
-  <!-- Страница «Услуги». Блок 1 — баннер по макету владельца. Фото: assets/img/Современный жилой комплекс на закате.png (прислал владелец) -->
-  <section class="team-banner svc-banner" aria-labelledby="svc-page-title">
-    <div class="team-banner-media" aria-hidden="true">
-      <img src="assets/img/team/services-hero-1448.webp" srcset="assets/img/team/services-hero-900.webp 900w, assets/img/team/services-hero-1448.webp 1448w, assets/img/team/services-hero-2172.webp 2172w" sizes="(min-width:1024px) 70vw, 100vw" alt="" width="2172" height="724" fetchpriority="high">
-    </div>
-    <div class="wrap wrap-wide team-banner-inner">
-      <nav aria-label="Навигационная цепочка"><ol class="crumbs crumbs--chev"><li><a href="index.html" class="inline-flex items-center gap-2"><svg class="h-[18px] w-[18px]" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</a></li><li><span aria-current="page">Услуги</span></li></ol></nav>
-      <h1 id="svc-page-title" class="page-title team-banner-title">Услуги</h1>
-      <span class="team-banner-bar" aria-hidden="true"></span>
-      <p class="team-banner-lead">Полный комплекс услуг на рынке недвижимости — от подбора объекта до сопровождения сделки.</p>
+  <!-- Карточка объекта: object.html?id=<internal-id из BISHOP>. Структура — по макету из ТЗ заказчика (стр. 7):
+       галерея с миниатюрами слева, сводка справа (название, адрес, цена, кнопки, агент), ниже — характеристики
+       в двух группах, расположение с картой, описание, похожие объекты. Оформление — компоненты этого сайта.
+       Содержимое собирается из assets/js/data.js (catalog.js → initObject); пустые поля фида не выводятся.
+       Нет агента (дома, участки, несопоставленные объекты) → контакт офиса. Объекта нет в выгрузке → «снят с публикации». -->
+  <div data-obj-root>
+    <section class="od-top" aria-labelledby="od-title">
+      <div class="wrap wrap-wide">
+        <nav aria-label="Навигационная цепочка"><ol class="crumbs crumbs--chev" data-obj-crumbs><li><a href="index.html" class="inline-flex items-center gap-2"><svg class="h-[18px] w-[18px]" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</a></li><li><a href="objects.html">Наши объекты</a></li></ol></nav>
+        <div class="od-hero">
+          <div class="od-hero-gallery" data-obj-gallery></div>
+          <div class="od-hero-info">
+            <h1 id="od-title" class="od-title" data-obj-title>Объект</h1>
+            <p class="od-address" data-obj-address></p>
+            <div class="od-pricebox" data-obj-price></div>
+            <div class="od-mortgage-wrap" data-obj-mortgage></div>
+            <div class="od-actions" data-obj-actions></div>
+            <div class="od-agent-card" data-obj-agent></div>
+            <p class="od-card-note" data-obj-num></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-body" aria-label="Характеристики и описание">
+      <div class="wrap wrap-wide od-grid">
+        <section class="od-panel" aria-labelledby="od-main-title">
+          <h2 id="od-main-title" class="od-h2">Основные характеристики</h2>
+          <div data-obj-main></div>
+        </section>
+        <section class="od-panel" aria-labelledby="od-house-title" data-obj-house-sec>
+          <h2 id="od-house-title" class="od-h2" data-obj-house-title>О доме</h2>
+          <div data-obj-house></div>
+        </section>
+        <section class="od-panel od-panel--map" aria-labelledby="od-map-title" data-obj-map-sec id="od-map">
+          <div class="od-loc">
+            <h2 id="od-map-title" class="od-h2">Расположение</h2>
+            <div data-obj-loc></div>
+            <p class="od-map-note" data-obj-map-note></p>
+          </div>
+          <div class="od-map" data-map></div>
+        </section>
+        <section class="od-panel" aria-labelledby="od-desc-title" data-obj-desc-sec>
+          <h2 id="od-desc-title" class="od-h2">Описание</h2>
+          <div class="od-text od-desc" data-obj-desc></div>
+          <button type="button" class="od-more" aria-expanded="false" hidden data-obj-desc-more>Показать полностью<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="od-similar" aria-labelledby="od-sim-title" data-obj-similar-sec>
+      <div class="wrap wrap-wide">
+        <div class="ah-sec-head">
+          <h2 id="od-sim-title" class="od-h2">Похожие объекты</h2>
+          <a href="objects.html" class="ah-sec-link" data-obj-similar-link>Все объекты<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="obj-strip" tabindex="0" aria-label="Похожие объекты, листайте горизонтально" data-obj-similar></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Объекта нет: снят с публикации (пропал из полной выгрузки BISHOP) или неверная ссылка -->
+  <section class="od-missing" hidden data-obj-missing aria-labelledby="od-missing-title">
+    <div class="wrap wrap-wide">
+      <nav aria-label="Навигационная цепочка"><ol class="crumbs crumbs--chev"><li><a href="index.html" class="inline-flex items-center gap-2"><svg class="h-[18px] w-[18px]" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</a></li><li><a href="objects.html">Наши объекты</a></li></ol></nav>
+      <h1 id="od-missing-title" class="page-title od-title mt-8">Объект снят с публикации</h1>
+      <p class="mt-4 max-w-[36rem] text-[17px] text-muted">Возможно, его уже продали или ссылка устарела. Посмотрите похожие предложения в каталоге или оставьте заявку — подберём вариант.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="objects.html" class="btn btn-dark">Открыть каталог</a>
+        <a href="#consultation" class="btn btn-outline" data-intent="Покупка" data-intent-title="Подберём объект">Оставить заявку на подбор</a>
+      </div>
     </div>
   </section>
+
+  <noscript><div class="wrap wrap-wide py-10"><p>Чтобы увидеть объект, включите JavaScript.</p></div></noscript>
+
+<section id="consultation" class="pb-16 lg:pb-20" aria-labelledby="cons-title">
+  <div class="wrap wrap-wide">
+    <div class="on-dark cta">
+      <!-- PLACEHOLDER: фото Йошкар-Олы из Яндекс.Картинок (прислал заказчик), права не подтверждены -->
+      <img class="cta-photo" src="assets/img/photos/cta-yo-v2-900.webp" srcset="assets/img/photos/cta-yo-v2-480.webp 480w, assets/img/photos/cta-yo-v2-900.webp 900w" sizes="(min-width:1024px) 260px, 100vw" alt="" width="900" height="675" loading="lazy" decoding="async">
+      <div class="cta-copy">
+        <p class="text-[13px] font-semibold text-brand-on-dark">Бесплатная консультация</p>
+        <h2 id="cons-title" class="mt-2 text-[26px] font-bold leading-[1.15] tracking-[-0.015em] lg:text-[28px]">Остались вопросы по объекту?</h2>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-muted-on-dark">Оставьте телефон — специалист расскажет об объекте и договорится о показе.</p>
+      </div>
+      <div class="cta-form">
+        <form class="grid gap-3" novalidate data-lead-form="consultation">
+          <input type="hidden" name="source" value="Карточка объекта — блок консультации">
+          <input type="hidden" name="intent" value="Консультация" data-intent-field>
+          <div>
+            <label class="sr-only" for="c-name">Ваше имя</label>
+            <input placeholder="Ваше имя" id="c-name" name="name" class="cta-input" autocomplete="given-name" required data-msg="Укажите, как к вам обращаться" aria-describedby="c-name-err">
+            <p id="c-name-err" class="field-error" aria-live="polite" hidden></p>
+          </div>
+          <div>
+            <label class="sr-only" for="c-phone">Телефон</label>
+            <input id="c-phone" name="phone" class="cta-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" required data-phone data-msg="Введите номер полностью: 10 цифр после +7" aria-describedby="c-phone-err">
+            <p id="c-phone-err" class="field-error" aria-live="polite" hidden></p>
+          </div>
+          <div class="hidden" aria-hidden="true"><label>Не заполняйте это поле <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="btn btn-primary w-full">Получить консультацию</button>
+          <div class="cta-consent">
+            <label class="check text-muted-on-dark">
+              <input type="checkbox" name="consent" required data-msg="Нужно согласие на обработку персональных данных" aria-describedby="c-consent-err">
+              <span>Согласен на <a href="personal-data.html" class="underline underline-offset-2 hover:text-white">обработку персональных данных</a> и принимаю <a href="policy.html" class="underline underline-offset-2 hover:text-white">политику конфиденциальности</a></span>
+            </label>
+            <p id="c-consent-err" class="field-error" aria-live="polite" hidden></p>
+          </div>
+        </form>
+        <div class="hidden" role="status" tabindex="-1" data-lead-success>
+          <p class="text-h3 font-bold">Заявка принята</p>
+          <p class="mt-2 text-[15px] text-muted-on-dark">Специалист перезвонит в рабочее время и уточнит детали. Тема: <b class="font-semibold text-white" data-lead-intent></b>.</p>
+          <button type="button" class="link mt-5 text-brand-on-dark" data-lead-reset>Отправить ещё одну заявку</button>
+        </div>
+      </div>
+      <ul class="cta-points"><li class="flex items-center gap-3"><svg class="h-[18px] w-[18px] flex-none text-brand-on-dark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5" /></svg>Разберём вашу задачу</li><li class="flex items-center gap-3"><svg class="h-[18px] w-[18px] flex-none text-brand-on-dark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5" /></svg>Подберём лучшие варианты</li><li class="flex items-center gap-3"><svg class="h-[18px] w-[18px] flex-none text-brand-on-dark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5" /></svg>Расскажем о всех условиях</li></ul>
+    </div>
+  </div>
+</section>
 
 </main>
 
   <footer class="on-dark bg-graphite pb-10 pt-14 text-[15px] lg:pt-16">
   <div class="wrap">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr]">
       <div>
-        <img src="assets/img/brand/logo-new-dark.png" alt="Полезные люди, Союз риэлторов" width="978" height="200" class="h-[54px] w-auto" loading="lazy">
-        <p class="mt-5 max-w-[22rem] text-muted-on-dark">Союз риэлторов в Йошкар-Оле. Покупка, продажа и сопровождение сделок.</p>
+        <img src="assets/img/brand/logo-new-dark.png" alt="Полезные люди, Союз риелторов" width="978" height="200" class="h-[54px] w-auto" loading="lazy">
+        <p class="mt-5 max-w-[22rem] text-muted-on-dark">Союз риелторов в Йошкар-Оле. Покупка, продажа и сопровождение сделок.</p>
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
           <a href="https://vk.ru/polezno_12" target="_blank" rel="noopener" class="inline-flex items-center gap-2 whitespace-nowrap rounded-ctl border border-line-on-dark px-4 py-2.5 font-medium hover:border-brand-on-dark">
             Группа ВКонтакте<svg class="h-4 w-4 text-brand-on-dark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
@@ -129,22 +238,13 @@
       <nav aria-label="Разделы сайта">
         <h2 class="text-[13px] font-medium text-muted-on-dark">Разделы</h2>
         <ul class="mt-4 space-y-2.5">
-          <li><a class="hover:text-brand-on-dark" href="/objects" data-stub="Каталог «Наши объекты»">Наши объекты</a></li>
-          <li><a class="hover:text-brand-on-dark" href="/novostroyki" data-stub="Раздел «Новостройки»">Новостройки</a></li>
-          <li><a class="hover:text-brand-on-dark" href="/doma" data-stub="Раздел «Дома»">Дома</a></li>
+          <li><a class="hover:text-brand-on-dark" href="objects.html">Наши объекты</a></li>
+          <li><a class="hover:text-brand-on-dark" href="objects.html?type=new">Новостройки</a></li>
+          <li><a class="hover:text-brand-on-dark" href="objects.html?type=house">Дома</a></li>
           <li><a class="hover:text-brand-on-dark" href="team.html">Наша команда</a></li>
+          <li><a class="hover:text-brand-on-dark" href="about.html">Об агентстве</a></li>
           <li><a class="hover:text-brand-on-dark" href="blog.html">Блог</a></li>
           <li><a class="hover:text-brand-on-dark" href="reviews.html">Отзывы</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Услуги">
-        <h2 class="text-[13px] font-medium text-muted-on-dark">Услуги</h2>
-        <ul class="mt-4 space-y-2.5">
-          <li><a class="hover:text-brand-on-dark" href="services.html#buy">Покупка</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#sell">Продажа</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#mortgage">Ипотека</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#insurance">Страхование</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#legal">Экспресс-проверка</a></li>
         </ul>
       </nav>
       <div>
@@ -216,7 +316,7 @@
     <div class="lead-modal-body">
       <button type="button" class="lead-modal-close" data-dialog-close aria-label="Закрыть"><svg class="h-5 w-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       <form class="grid gap-4" novalidate data-lead-form="modal">
-        <input type="hidden" name="source" value="Услуги — модальное окно заявки">
+        <input type="hidden" name="source" value="Карточка объекта — модальное окно заявки">
         <div>
           <h2 id="lead-title" class="text-[26px] font-bold leading-tight tracking-[-0.015em]" data-lead-title>Оставьте заявку</h2>
           <p class="mt-2 text-[15px] text-muted">Специалист перезвонит, уточнит задачу и предложит порядок действий.</p>
@@ -263,7 +363,7 @@
     <form class="mt-2 space-y-4" novalidate data-lead-form="callback">
       <p class="text-[15px] text-muted">Оставьте номер — специалист офиса позвонит в рабочее время.</p>
       <input type="hidden" name="intent" value="Обратный звонок">
-      <input type="hidden" name="source" value="Услуги — плавающая кнопка">
+      <input type="hidden" name="source" value="Карточка объекта — плавающая кнопка">
       <div>
         <label class="field-label" for="cb-phone">Телефон</label>
         <input id="cb-phone" name="phone" class="control" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required data-phone data-msg="Введите номер полностью: 10 цифр после +7" aria-describedby="cb-phone-err">
@@ -301,6 +401,9 @@
 </dialog>
 
 
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/vendor/fancybox/fancybox.umd.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
 </body>
 </html>

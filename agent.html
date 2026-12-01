@@ -43,18 +43,18 @@
   </div>
   <header class="site-header sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur" data-header>
   <div class="wrap wrap-wide flex h-full items-center gap-6">
-    <a href="index.html" class="flex flex-none items-center" aria-label="Полезные люди, Союз риэлторов — на главную">
-      <img src="assets/img/brand/logo-new.png" alt="Полезные люди, Союз риэлторов" width="978" height="200" class="h-[44px] w-auto sm:h-[50px]">
+    <a href="index.html" class="flex flex-none items-center" aria-label="Полезные люди, Союз риелторов — на главную">
+      <img src="assets/img/brand/logo-new.png" alt="Полезные люди, Союз риелторов" width="978" height="200" class="h-[44px] w-auto sm:h-[50px]">
     </a>
 
     <nav class="ml-auto hidden xl:block" aria-label="Основное меню">
       <ul class="flex items-center gap-5 whitespace-nowrap">
         <li><a class="nav-link" href="index.html">Главная</a></li>
-        <li><a class="nav-link" href="/objects" data-stub="Каталог «Наши объекты»">Наши объекты</a></li>
-        <li><a class="nav-link" href="/novostroyki" data-stub="Раздел «Новостройки»">Новостройки</a></li>
-        <li><a class="nav-link" href="/stroitelstvo-domov" data-stub="Раздел «Строительство домов»">Дома</a></li>
-        <li><a class="nav-link" href="services.html">Услуги</a></li>
+        <li><a class="nav-link" href="objects.html">Наши объекты</a></li>
+        <li><a class="nav-link" href="objects.html?type=new">Новостройки</a></li>
+        <li><a class="nav-link" href="objects.html?type=house#izhs">Дома</a></li>
         <li><a class="nav-link" href="team.html">Наша команда</a></li>
+        <li><a class="nav-link" href="about.html">Об агентстве</a></li>
         <li><a class="nav-link" href="blog.html">Блог</a></li>
         <li><a class="nav-link" href="reviews.html">Отзывы</a></li>
       </ul>
@@ -78,11 +78,11 @@
     <nav class="wrap flex min-h-full flex-col py-6" aria-label="Мобильное меню">
       <ul class="divide-y divide-line border-y border-line text-[18px] font-medium">
         <li><a class="block py-4" href="index.html">Главная</a></li>
-        <li><a class="block py-4" href="/objects" data-stub="Каталог «Наши объекты»">Наши объекты</a></li>
-        <li><a class="block py-4" href="/novostroyki" data-stub="Раздел «Новостройки»">Новостройки</a></li>
-        <li><a class="block py-4" href="/stroitelstvo-domov" data-stub="Раздел «Строительство домов»">Дома</a></li>
-        <li><a class="block py-4" href="services.html">Услуги</a></li>
+        <li><a class="block py-4" href="objects.html">Наши объекты</a></li>
+        <li><a class="block py-4" href="objects.html?type=new">Новостройки</a></li>
+        <li><a class="block py-4" href="objects.html?type=house#izhs">Дома</a></li>
         <li><a class="block py-4" href="team.html">Наша команда</a></li>
+        <li><a class="block py-4" href="about.html">Об агентстве</a></li>
         <li><a class="block py-4" href="blog.html">Блог</a></li>
         <li><a class="block py-4" href="reviews.html">Отзывы</a></li>
       </ul>
@@ -104,9 +104,9 @@
     <div class="wrap wrap-wide">
       <nav aria-label="Навигационная цепочка"><ol class="crumbs crumbs--chev"><li><a href="index.html">Главная</a></li><li><a href="team.html">Наша команда</a></li><li><span aria-current="page">Мария Соколова</span></li></ol></nav>
       <div class="ah-panel ah-grid">
-        <figure class="ah-photo-wrap">
+        <figure class="ah-photo-wrap is-verified">
           <img class="ah-photo" src="assets/img/team/agent-sokolova.webp" alt="Мария Соколова" width="342" height="528" fetchpriority="high">
-          <figcaption class="ah-verified"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована и застрахована</figcaption><!-- статусы — подробнее в блоке статусов ниже (по правкам клиента) -->
+          <figcaption class="ah-verified"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована и застрахована</figcaption>
         </figure>
         <div class="ah-info">
           <h1 id="agent-name" class="ah-name">Мария Соколова</h1>
@@ -141,8 +141,9 @@
     </div>
   </section>
 
-  <!-- Блок 2 — статусы специалиста на чёрном фоне (правка клиента №2 по странице агента).
-       Варианты статуса формы работы: «ИП» или «Самозанятый/ая». PLACEHOLDER: статусы придут из профиля специалиста -->
+  <!-- Блок 2 — статусы специалиста (поля в админке: «Аттестован», «Застрахован», форма работы ИП / самозанятый).
+       Показываются только отмеченные статусы — все с зелёной отметкой «Подтверждено»; неотмеченные не выводятся,
+       надписей «не застрахован» и т. п. нет. Нет ни одного статуса — блок скрыт целиком. PLACEHOLDER: статусы демонстрационные -->
   <section class="ah-status" aria-labelledby="status-title">
     <div class="wrap wrap-wide">
       <h2 id="status-title" class="sr-only">Статусы специалиста</h2>
@@ -155,8 +156,8 @@
             <span class="status-ring"><span class="status-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <div><h3 class="status-title">Застрахована</h3><p class="status-text">Страхую свою ответственность, что повышает надёжность сделок с недвижимостью.</p></div>
           </li>
-          <li class="status-item">
-            <span class="status-ring"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span>
+          <li class="status-item is-confirmed">
+            <span class="status-ring"><span class="status-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span>
             <div><h3 class="status-title">Самозанятая</h3><p class="status-text">Работаю легально и открыто, оплачиваю налог на профессиональную деятельность.</p></div>
           </li>
       </ul>
@@ -205,7 +206,7 @@
     <div class="wrap wrap-wide">
       <div class="ah-sec-head">
         <h2 id="objects-title" class="ah-h2">Мои объекты</h2>
-        <a href="/objects" class="ah-sec-link" data-stub="Каталог «Наши объекты»">Смотреть все объекты<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="objects.html" class="ah-sec-link">Смотреть все объекты<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <div class="obj-strip ah-obj-strip" data-objects data-agent-objects tabindex="0" aria-label="Объекты специалиста, листайте горизонтально">
 <article data-agent-object class="obj-card group relative flex flex-col overflow-hidden rounded-tile bg-white">
@@ -220,7 +221,7 @@
   <div class="flex flex-1 flex-col p-4 pb-5">
     <p class="price text-[21px] font-bold tracking-[-0.01em]">5 900 000 ₽</p>
     <h3 class="mt-1 text-[15px] font-medium leading-snug">
-      <a href="/objects/demo-101" data-stub="Карточка объекта" class="obj-link focus-visible:outline-none">2-комнатная квартира</a>
+      <a href="object.html?id=demo-101" class="obj-link focus-visible:outline-none">2-комнатная квартира</a>
     </h3>
     <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
       <span>2-комн.</span><span>58 м²</span><span>5/9 этаж</span>
@@ -240,7 +241,7 @@
   <div class="flex flex-1 flex-col p-4 pb-5">
     <p class="price text-[21px] font-bold tracking-[-0.01em]">3 850 000 ₽</p>
     <h3 class="mt-1 text-[15px] font-medium leading-snug">
-      <a href="/objects/demo-104" data-stub="Карточка объекта" class="obj-link focus-visible:outline-none">1-комнатная квартира</a>
+      <a href="object.html?id=demo-104" class="obj-link focus-visible:outline-none">1-комнатная квартира</a>
     </h3>
     <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
       <span>1-комн.</span><span>38 м²</span><span>3/10 этаж</span>
@@ -260,7 +261,7 @@
   <div class="flex flex-1 flex-col p-4 pb-5">
     <p class="price text-[21px] font-bold tracking-[-0.01em]">7 450 000 ₽</p>
     <h3 class="mt-1 text-[15px] font-medium leading-snug">
-      <a href="/objects/demo-105" data-stub="Карточка объекта" class="obj-link focus-visible:outline-none">3-комнатная квартира</a>
+      <a href="object.html?id=demo-105" class="obj-link focus-visible:outline-none">3-комнатная квартира</a>
     </h3>
     <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
       <span>3-комн.</span><span>76 м²</span><span>2/5 этаж</span>
@@ -280,7 +281,7 @@
   <div class="flex flex-1 flex-col p-4 pb-5">
     <p class="price text-[21px] font-bold tracking-[-0.01em]">1 650 000 ₽</p>
     <h3 class="mt-1 text-[15px] font-medium leading-snug">
-      <a href="/objects/demo-107" data-stub="Карточка объекта" class="obj-link focus-visible:outline-none">Комната в 3-комнатной квартире</a>
+      <a href="object.html?id=demo-107" class="obj-link focus-visible:outline-none">Комната в 3-комнатной квартире</a>
     </h3>
     <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
       <span>комната</span><span>18 м²</span><span>4/9 этаж</span>
@@ -297,9 +298,9 @@
       <div class="obj-jump on-dark" aria-labelledby="jump-title">
         <div><p id="jump-title" class="obj-jump-title">Новостройки и строительство</p><p class="obj-jump-text">Новостройки, строительство домов и бань не закреплены за специалистами — выбирайте в каталоге.</p></div>
         <ul class="obj-jump-list">
-            <li><a class="obj-jump-link" href="/novostroyki" data-stub="Раздел «Новостройки»"><img src="assets/img/photos/cat-newbuild-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Новостройки</span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-            <li><a class="obj-jump-link" href="/stroitelstvo-domov" data-stub="Раздел «Строительство домов»"><img src="assets/img/photos/cat-houses-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Строительство домов</span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-            <li><a class="obj-jump-link" href="/stroitelstvo-ban" data-stub="Раздел «Строительство бань»"><img src="assets/img/photos/cat-banya-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Строительство бань</span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+            <li><a class="obj-jump-link" href="objects.html?type=new"><img src="assets/img/photos/cat-newbuild-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Новостройки</span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+            <li><a class="obj-jump-link" href="objects.html?type=house#izhs"><img src="assets/img/photos/cat-houses-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Строительство домов</span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+            <li><a class="obj-jump-link" href="objects.html?type=banya#bani"><img src="assets/img/photos/cat-banya-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Строительство бань</span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
         </ul>
       </div>
     </div>
@@ -412,10 +413,10 @@
 
   <footer class="on-dark bg-graphite pb-10 pt-14 text-[15px] lg:pt-16">
   <div class="wrap">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr]">
       <div>
-        <img src="assets/img/brand/logo-new-dark.png" alt="Полезные люди, Союз риэлторов" width="978" height="200" class="h-[54px] w-auto" loading="lazy">
-        <p class="mt-5 max-w-[22rem] text-muted-on-dark">Союз риэлторов в Йошкар-Оле. Покупка, продажа и сопровождение сделок.</p>
+        <img src="assets/img/brand/logo-new-dark.png" alt="Полезные люди, Союз риелторов" width="978" height="200" class="h-[54px] w-auto" loading="lazy">
+        <p class="mt-5 max-w-[22rem] text-muted-on-dark">Союз риелторов в Йошкар-Оле. Покупка, продажа и сопровождение сделок.</p>
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
           <a href="https://vk.ru/polezno_12" target="_blank" rel="noopener" class="inline-flex items-center gap-2 whitespace-nowrap rounded-ctl border border-line-on-dark px-4 py-2.5 font-medium hover:border-brand-on-dark">
             Группа ВКонтакте<svg class="h-4 w-4 text-brand-on-dark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
@@ -429,22 +430,13 @@
       <nav aria-label="Разделы сайта">
         <h2 class="text-[13px] font-medium text-muted-on-dark">Разделы</h2>
         <ul class="mt-4 space-y-2.5">
-          <li><a class="hover:text-brand-on-dark" href="/objects" data-stub="Каталог «Наши объекты»">Наши объекты</a></li>
-          <li><a class="hover:text-brand-on-dark" href="/novostroyki" data-stub="Раздел «Новостройки»">Новостройки</a></li>
-          <li><a class="hover:text-brand-on-dark" href="/stroitelstvo-domov" data-stub="Раздел «Строительство домов»">Дома</a></li>
+          <li><a class="hover:text-brand-on-dark" href="objects.html">Наши объекты</a></li>
+          <li><a class="hover:text-brand-on-dark" href="objects.html?type=new">Новостройки</a></li>
+          <li><a class="hover:text-brand-on-dark" href="objects.html?type=house#izhs">Дома</a></li>
           <li><a class="hover:text-brand-on-dark" href="team.html">Наша команда</a></li>
+          <li><a class="hover:text-brand-on-dark" href="about.html">Об агентстве</a></li>
           <li><a class="hover:text-brand-on-dark" href="blog.html">Блог</a></li>
           <li><a class="hover:text-brand-on-dark" href="reviews.html">Отзывы</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Услуги">
-        <h2 class="text-[13px] font-medium text-muted-on-dark">Услуги</h2>
-        <ul class="mt-4 space-y-2.5">
-          <li><a class="hover:text-brand-on-dark" href="services.html#buy">Покупка</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#sell">Продажа</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#mortgage">Ипотека</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#insurance">Страхование</a></li>
-          <li><a class="hover:text-brand-on-dark" href="services.html#legal">Экспресс-проверка</a></li>
         </ul>
       </nav>
       <div>
