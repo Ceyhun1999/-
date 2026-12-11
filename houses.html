@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Дома | «Полезные люди»</title>
+  <title>Строительство | «Полезные люди»</title>
   <meta name="robots" content="noindex, nofollow">
-  <!-- Раздел объединён с каталогом «Наши объекты» (одна страница, вкладка выбирается автоматически).
-       Старый адрес оставлен перенаправлением, чтобы не было битых ссылок. В Laravel — 301-редирект в routes/web.php. -->
-  <link rel="canonical" href="objects.html?type=house">
-  <meta http-equiv="refresh" content="0; url=objects.html?type=house">
+  <!-- Старый адрес раздела «Дома». С 2026-12-11 строительство домов и бань — отдельная страница construction.html,
+       готовые дома — «Наши объекты» (objects.html?type=house). Адрес оставлен перенаправлением, чтобы не было битых ссылок. В Laravel — 301-редирект в routes/web.php. -->
+  <link rel="canonical" href="construction.html">
+  <meta http-equiv="refresh" content="0; url=construction.html">
   <script>
     (function () {
-      var map = { '#izhs': 'objects.html?type=house#izhs', '#bani': 'objects.html?type=banya#bani', '#sale': 'objects.html?type=house' };
+      var map = { '#izhs': 'construction.html', '#bani': 'construction.html?type=banya', '#sale': 'objects.html?type=house' };
       var h = location.hash;
-      location.replace(map[h] || 'objects.html?type=house');
+      location.replace(map[h] || 'construction.html');
     })();
   </script>
 </head>
 <body>
-  <p>Раздел переехал в каталог: <a href="objects.html?type=house">Дома</a>.</p>
+  <p>Раздел переехал: <a href="construction.html">Строительство</a>.</p>
 </body>
 </html>

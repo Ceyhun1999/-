@@ -10458,6 +10458,8 @@ label:has(> input[type="checkbox"][aria-invalid="true"]) > span a { color: #e548
 @media (min-width: 768px) { .abt-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 .abt-format { padding: 26px 28px; border-radius: 20px; background: var(--paper); }
 .abt-format-tag { height: 32px; padding: 0 14px; font-size: 15px; font-weight: 600; border-radius: 10px; }
+.abt-format h3 { margin-top: 16px; font-family: 'Montserrat', Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.3; color: #1d202a; text-wrap: balance; }
+.abt-format h3 + p { margin-top: 10px; }
 .abt-format p { margin-top: 14px; font-size: 16px; line-height: 1.6; color: #2a2d33; max-width: 34rem; }
 
 .abt-status { padding: 64px 0 0; }
@@ -10993,7 +10995,7 @@ main:has(.abt-banner) > section[aria-labelledby="pick-title"] { padding-top: 64p
 .cx-more-wrap .btn:hover { color: #fff; }
 
 /* Окно квартиры */
-.apt-dialog { width: min(100% - 24px, 760px); padding: 0; }
+dialog.sheet.apt-dialog { width: min(100% - 24px, 760px); padding: 0; overflow: hidden; }
 .apt-dialog-inner { position: relative; display: grid; }
 @media (min-width: 640px) { .apt-dialog-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
 .apt-dialog-close { position: absolute; right: 10px; top: 10px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; background: #fff; }
@@ -11070,3 +11072,218 @@ html.is-menu-open .cookie-bar, html.is-menu-open .ask-toast, html.is-menu-open .
   .od-grid .od-spec { grid-template-columns: minmax(0, 1fr); }
   .od-grid .od-spec li:nth-last-child(2):nth-child(odd) { border-bottom-color: var(--line); }
 }
+
+/* Каталог «Объекты»: ссылки на соседние разделы под выдачей */
+.cat-cross { padding-bottom: 48px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.cat-cross p { max-width: 46rem; }
+
+/* ---------- Новостройки (newbuildings.html, 2026-12-11) ---------- */
+.nb-head { padding-bottom: 24px; }
+.nb-intro { margin-top: 10px; max-width: 40rem; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.nb-filter--head { margin-top: 20px; box-shadow: none; border: 1px solid var(--line); align-items: end; }
+@media (min-width: 1024px) { .nb-filter--head { margin-top: 24px; max-width: 920px; } }
+.nb-sub { margin-top: 6px; max-width: 46rem; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.nb-private { padding: 0 0 56px; }
+.nb-private .nb-list-head { margin-top: 0; }
+.nb-office-sec { padding: 0 0 56px; }
+.nb-office { display: grid; gap: 16px 32px; align-items: center; padding: 24px 22px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+@media (min-width: 900px) { .nb-office { grid-template-columns: minmax(0, 1fr) auto auto; padding: 28px 34px; } }
+.nb-office-title { font-family: 'Montserrat', Inter, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.nb-office-text { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.nb-office-phone { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nb-office-phone svg { width: 20px; height: 20px; color: var(--brand-ink); }
+.nb-office-phone:hover { color: var(--brand-ink); }
+.nb-office-btn { min-height: 52px; padding-inline: 26px; justify-self: start; }
+
+/* ---------- Строительство (construction.html, 2026-12-11) ---------- */
+.cn-head { padding-bottom: 0; }
+.cn-head .nb-intro { margin-bottom: 4px; }
+.cn-list { padding: 28px 0 56px; }
+.cn-grid { margin-top: 0; }
+.cn-term { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 14px; color: var(--ink); }
+.cn-term svg { width: 16px; height: 16px; flex: none; color: var(--brand-ink); }
+
+/* Поиск на главной: поле, не относящееся к выбранному разделу */
+.sbox.is-off { opacity: 0.45; }
+.sbox.is-off .sbox-control { cursor: not-allowed; }
+
+/* Поиск на главной: три вкладки на узком экране — во всю ширину, поровну */
+@media (max-width: 519.98px) {
+  .search-tabs { width: 100%; min-width: 0; }
+  .search-tabs label { flex: 1 1 auto; min-width: 0; }
+  .search-tabs span { padding-inline: 6px; font-size: 13.5px; text-align: center; }
+}
+
+/* ЖК по референсу Этажей: фильтр инфраструктуры, видео в галерее, примечание о ценах, квартиры частных продавцов */
+.poi-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.poi-filter .chip-btn { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+.od-g-item, .od-g-thumb { position: relative; }
+.od-g-item--video { cursor: pointer; }
+.od-g-play { position: absolute; left: 50%; top: 50%; z-index: 1; display: grid; place-items: center; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 9999px; background: rgb(255 255 255 / 0.92); color: var(--graphite); box-shadow: 0 6px 20px rgb(22 26 23 / 0.25); pointer-events: none; }
+.od-g-play svg { width: 26px; height: 26px; margin-left: 4px; }
+.od-g-play--sm { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+.od-g-play--sm svg { width: 13px; height: 13px; margin-left: 2px; }
+/* Высота карты ЖК не зависит от длины списка: при фильтре список короче, карта не прыгает */
+@media (min-width: 768px) { [data-cx-map-sec] { align-items: start; } [data-cx-map-sec] .od-map { height: 480px; } [data-cx-map-sec] .od-map .map { height: 100%; } }
+.cx-note { margin-top: 18px; max-width: 46rem; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.cx-private-sec { padding: 40px 0 8px; }
+.cx-private { margin-top: 18px; }
+
+/* Страница «Услуги» (services.html) */
+.svc-head { padding: 22px 0 44px; background: #fff; }
+.svc-head-grid { display: grid; gap: 28px; margin-top: 28px; }
+.svc-head-title { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.3rem); letter-spacing: -0.025em; }
+.svc-head-lead { margin-top: 18px; max-width: 36rem; font-size: 17px; line-height: 1.6; color: #333a34; }
+.svc-jump { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 28px; padding: 22px 24px; border-radius: 20px; background: var(--paper); }
+.svc-jump-t { font-size: 14px; font-weight: 600; color: var(--muted); }
+.svc-jump ul { display: grid; gap: 4px; margin-top: 10px; }
+.svc-jump a { display: inline-block; padding: 5px 0; font-size: 15.5px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 160ms ease; }
+.svc-jump a:hover { text-decoration-color: var(--brand-ink); color: var(--brand-ink); }
+@media (min-width: 1024px) {
+  .svc-head { padding-bottom: 56px; }
+  .svc-head-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 64px; }
+  .svc-jump { padding: 26px 30px; }
+}
+
+.svc-deal { padding: 8px 0 72px; background: #fff; }
+.svc-acc { margin-top: 22px; border-top: 1px solid var(--line); }
+.svc-item { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 16px); }
+.svc-item summary { display: grid; grid-template-columns: 52px minmax(0, 1fr) 24px; align-items: center; gap: 16px; min-height: 44px; padding: 18px 2px; cursor: pointer; list-style: none; border-radius: 12px; }
+.svc-item summary::-webkit-details-marker { display: none; }
+.svc-item summary img { width: 52px; height: 52px; }
+.svc-item-head { display: grid; gap: 3px; }
+.svc-item-head b { font-family: 'Montserrat', Inter, system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.svc-item-head span { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.svc-item-chev { width: 22px; height: 22px; color: var(--muted); transition: transform 200ms ease; }
+.svc-item[open] .svc-item-chev { transform: rotate(180deg); color: var(--brand-ink); }
+.svc-item summary:hover .svc-item-head b { color: var(--brand-ink); }
+.svc-item-body { padding: 0 0 28px; max-width: 46rem; }
+.svc-item-body > p { font-size: 16px; line-height: 1.6; color: #333a34; }
+.svc-list { display: grid; gap: 8px; margin: 16px 0 22px; }
+.svc-list li { position: relative; padding-left: 22px; font-size: 15.5px; line-height: 1.5; }
+.svc-list li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 9999px; background: var(--brand); }
+@media (min-width: 768px) {
+  .svc-item summary { grid-template-columns: 64px minmax(0, 1fr) 24px; gap: 22px; padding: 20px 4px; }
+  .svc-item summary img { width: 64px; height: 64px; }
+  .svc-item-head b { font-size: 20px; }
+  .svc-item-body { padding: 0 0 32px 90px; max-width: calc(46rem + 90px); }
+  .svc-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .svc-item-chev { transition: none; } }
+
+.svc-pay { padding: 64px 0 72px; margin-bottom: 64px; background: var(--graphite); color: #fff; }
+.svc-pay-grid { display: grid; gap: 28px; }
+.svc-pay-h { color: #fff; }
+.svc-pay-sub { margin-top: 12px; max-width: 34rem; font-size: 15.5px; line-height: 1.6; color: var(--muted-on-dark); }
+.svc-pay-sub a { color: var(--brand-on-dark); text-decoration: underline; text-underline-offset: 3px; }
+.svc-pay-nav { display: none; }
+.svc-prog { position: relative; padding: 28px 0; border-top: 1px solid var(--line-on-dark); scroll-margin-top: calc(var(--header-h) + 24px); }
+.svc-prog:last-child { padding-bottom: 0; }
+.svc-prog h3 { font-family: 'Montserrat', Inter, system-ui, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.svc-prog > p { margin-top: 10px; max-width: 42rem; font-size: 16px; line-height: 1.6; color: #d9ddd7; }
+.svc-prog-dl { display: grid; gap: 14px; margin-top: 18px; max-width: 46rem; }
+.svc-prog-dl dt { font-size: 13.5px; font-weight: 600; color: var(--brand-on-dark); }
+.svc-prog-dl dd { margin-top: 3px; font-size: 15px; line-height: 1.55; color: var(--muted-on-dark); }
+.svc-prog-cta { display: inline-block; margin-top: 18px; padding: 6px 0; color: var(--brand-on-dark); text-decoration-color: color-mix(in srgb, var(--brand-on-dark) 45%, transparent); }
+.svc-prog-cta:hover { text-decoration-color: var(--brand-on-dark); }
+/* Переход с карточки «Условия покупки» на странице ЖК: выбранная программа отмечена зелёной полосой */
+.svc-prog:target::before { content: ""; position: absolute; left: -16px; top: 28px; bottom: 28px; width: 3px; border-radius: 3px; background: var(--brand-on-dark); }
+.svc-prog:target:last-child::before { bottom: 0; }
+@media (min-width: 768px) {
+  .svc-prog-dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; }
+}
+@media (min-width: 1024px) {
+  .svc-pay { padding: 80px 0 88px; margin-bottom: 80px; }
+  .svc-pay-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 72px; align-items: start; }
+  .svc-pay-side { position: sticky; top: calc(var(--header-h) + 28px); }
+  .svc-pay-nav { display: block; margin-top: 28px; }
+  .svc-pay-nav ul { display: grid; gap: 2px; }
+  .svc-pay-nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; margin-left: -12px; border-radius: 10px; font-size: 15.5px; font-weight: 500; color: #e3e7e1; transition: background-color 160ms ease; }
+  .svc-pay-nav a:hover { background: rgb(255 255 255 / 0.06); }
+  .svc-pay-nav svg { width: 20px; height: 20px; flex: none; color: var(--brand-on-dark); }
+  .svc-prog:first-child { padding-top: 0; border-top: 0; }
+  .svc-prog:target::before { left: -24px; }
+  .svc-prog:first-child:target::before { top: 0; }
+}
+
+/* ---------- Страница ЖК (complex.html, 2026-12-11) ---------- */
+.od-g-cap { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.cx-sub { margin-top: 6px; max-width: 46rem; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.cx-callback { margin-top: 12px; font-size: 15px; font-weight: 600; }
+
+/* Акции и скидки: раскрывающийся блок */
+.cx-promo-sec { padding: 28px 0 0; }
+.cx-promo { border-radius: 16px; background: #fff; border: 1px solid rgb(6 163 34 / 0.35); }
+.cx-promo-sum { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 20px; cursor: pointer; list-style: none; border-radius: 16px; }
+.cx-promo-sum::-webkit-details-marker { display: none; }
+.cx-promo-sum:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.cx-promo-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; background: rgb(6 163 34 / 0.1); color: var(--brand-ink); }
+.cx-promo-ic svg { width: 20px; height: 20px; }
+.cx-promo-t { flex: 1; font-size: 17px; font-weight: 700; }
+.cx-promo-chev { width: 20px; height: 20px; flex: none; color: var(--brand-ink); transition: transform 200ms ease; }
+.cx-promo[open] .cx-promo-chev { transform: rotate(180deg); }
+.cx-promo-body { padding: 0 20px 20px 74px; font-size: 16px; line-height: 1.6; }
+.cx-promo-body p + p { margin-top: 6px; }
+@media (max-width: 639.98px) { .cx-promo-body { padding-left: 20px; } }
+@media (prefers-reduced-motion: reduce) { .cx-promo-chev { transition: none; } }
+
+/* Условия покупки: как карточки услуг на главной; доступные — с зелёной рамкой, недоступные — приглушены и перечёркнуты */
+.cx-cond-sec { padding: 40px 0 0; }
+.cond-cards { display: grid; gap: 10px; margin-top: 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .cond-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .cond-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .cond-cards { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.cond-card { position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 18px 16px 20px; border-radius: 16px; background: #fff; color: var(--ink); }
+.cond-card.is-on { box-shadow: 0 0 0 1.5px rgb(6 163 34 / 0.55); transition: box-shadow 200ms ease; }
+.cond-card.is-on:hover { box-shadow: 0 0 0 2px var(--brand-ink), 0 12px 26px rgb(22 26 23 / 0.08); }
+.cond-card.is-on > svg { position: absolute; right: 14px; bottom: 18px; width: 18px; height: 18px; color: var(--brand-ink); }
+.cond-card.is-off { background: transparent; box-shadow: 0 0 0 1px var(--line); color: var(--muted); }
+.cond-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgb(6 163 34 / 0.1); color: var(--brand-ink); }
+.cond-card.is-off .cond-ic { background: var(--paper); color: #9aa197; }
+.cond-ic svg { width: 22px; height: 22px; }
+.cond-text { display: block; padding-right: 22px; font-size: 15px; line-height: 1.3; }
+.cond-text b { display: block; font-weight: 700; }
+.cond-text s { text-decoration-thickness: 1.5px; }
+.cond-text > span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.cond-card.is-on .cond-text > span { color: var(--brand-ink); font-weight: 600; }
+@media (max-width: 559.98px) { .cond-card { flex-direction: row; align-items: center; padding: 14px 16px; } }
+
+/* Дома и планировки */
+.cx-houses-sec { padding: 48px 0 8px; }
+.cx-house-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+.cx-house { display: grid; gap: 14px 40px; margin-top: 22px; padding: 22px; border-radius: 16px; background: #fff; }
+@media (min-width: 900px) { .cx-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; padding: 26px 30px; } }
+.cx-house-name { font-family: 'Montserrat', Inter, system-ui, sans-serif; font-size: 20px; font-weight: 700; }
+.cx-house-text { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.cx-house-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+@media (min-width: 640px) { .cx-house-spec { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cx-house-spec dt { font-size: 13px; color: var(--muted); }
+.cx-house-spec dd { margin-top: 2px; font-size: 15px; font-weight: 600; }
+.cx-rooms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.cx-rooms:empty { display: none; }
+.plan-grid { display: grid; gap: 14px; margin-top: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.plan-tile { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 16px; background: #fff; text-align: left; transition: box-shadow 200ms ease; }
+.plan-tile:hover { box-shadow: 0 0 0 1.5px rgb(6 163 34 / 0.45), 0 12px 26px rgb(22 26 23 / 0.08); }
+.plan-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.plan-tile-media { display: block; aspect-ratio: 4 / 3; padding: 16px; background: var(--paper); }
+.plan-tile-media img { width: 100%; height: 100%; object-fit: contain; }
+.plan-tile-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 18px; }
+.plan-tile-name { font-size: 16px; font-weight: 600; }
+.plan-tile-finish { font-size: 14px; color: var(--muted); }
+.plan-tile-price { margin-top: 6px; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Инфраструктура рядом */
+.poi-list { display: grid; gap: 12px; margin-top: 16px; }
+.poi-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.poi-list li > span:last-child { display: flex; flex-direction: column; }
+.poi-list li > span:last-child > span { font-size: 14px; color: var(--muted); }
+.poi-ic { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; background: rgb(6 163 34 / 0.1); color: var(--brand-ink); }
+.poi-ic svg { width: 18px; height: 18px; }
+/* ЖК: «О комплексе» во всю ширину — текст и список «Об объекте» в две колонки */
+@media (min-width: 1024px) {
+  .cx-about { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4px 48px; align-items: start; }
+  .cx-about .od-h2 { grid-column: 1 / -1; }
+  .cx-about .od-feat--inpanel { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+.cx-callback { display: inline-block; }
+.od-agent-card .cx-callback { display: block; margin-top: 14px; }

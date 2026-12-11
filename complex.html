@@ -33,8 +33,6 @@
       <p class="flex flex-none items-center gap-x-7">
         <span class="hidden items-center gap-4 md:flex">
           <a href="https://vk.ru/polezno_12" target="_blank" rel="noopener" class="topbar-link hidden items-center gap-1.5 lg:inline-flex"><svg class="topbar-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>ВКонтакте</a>
-          <!-- PLACEHOLDER: аккаунт MAX заказчик не сообщил — заглушка. Значок — логотип MAX (maxicons.ru, исходник в brand-source/) -->
-          <a href="#" class="topbar-link inline-flex items-center gap-1.5" data-stub="MAX агентства"><span class="topbar-icon topbar-icon--max" aria-hidden="true"></span>MAX</a>
         </span>
         <a href="tel:+78362000000" class="topbar-phone" title="Номер уточняется у заказчика">+7 (8362) XX-XX-XX</a>
       </p>
@@ -50,8 +48,9 @@
       <ul class="flex items-center gap-5 whitespace-nowrap">
         <li><a class="nav-link" href="index.html">Главная</a></li>
         <li><a class="nav-link" href="objects.html">Наши объекты</a></li>
-        <li><a class="nav-link" href="objects.html?type=new" aria-current="page">Новостройки</a></li>
-        <li><a class="nav-link" href="objects.html?type=house">Дома</a></li>
+        <li><a class="nav-link" href="newbuildings.html" aria-current="page">Новостройки</a></li>
+        <li><a class="nav-link" href="construction.html">Строительство</a></li>
+        <li><a class="nav-link" href="services.html">Услуги</a></li>
         <li><a class="nav-link" href="team.html">Наша команда</a></li>
         <li><a class="nav-link" href="about.html">Об агентстве</a></li>
         <li><a class="nav-link" href="blog.html">Блог</a></li>
@@ -78,8 +77,9 @@
       <ul class="divide-y divide-line border-y border-line text-[18px] font-medium">
         <li><a class="block py-4" href="index.html">Главная</a></li>
         <li><a class="block py-4" href="objects.html">Наши объекты</a></li>
-        <li><a class="block py-4" href="objects.html?type=new" aria-current="page">Новостройки</a></li>
-        <li><a class="block py-4" href="objects.html?type=house">Дома</a></li>
+        <li><a class="block py-4" href="newbuildings.html" aria-current="page">Новостройки</a></li>
+        <li><a class="block py-4" href="construction.html">Строительство</a></li>
+        <li><a class="block py-4" href="services.html">Услуги</a></li>
         <li><a class="block py-4" href="team.html">Наша команда</a></li>
         <li><a class="block py-4" href="about.html">Об агентстве</a></li>
         <li><a class="block py-4" href="blog.html">Блог</a></li>
@@ -96,27 +96,21 @@
 
 
   <main id="main">
-  <!-- Страница ЖК: complex.html?id=<id ЖК из админки>. Структура — по макету из ТЗ заказчика (стр. 17):
-       галерея + сводка, о проекте и расположение, схема дома с корпусами/подъездами и статусами квартир,
-       квартиры с фильтрами, планировки. Контакт — общий телефон офиса (ТЗ, п. 9), не карточка агента.
-       Данные — assets/js/data.js (catalog.js → initComplex); структура корпусов демонстрационная,
-       в рабочей версии её заводят в админке, статусы обновляют вручную. -->
-  <!-- ВРЕМЕННО СКРЫТО (до уточнения у клиента, что показывать на странице ЖК): разметка страницы сохранена внутри <template> —
-       браузер её не показывает и не выполняет. Чтобы вернуть страницу: убрать <template>…</template> и скрипт перенаправления ниже,
-       в assets/js/catalog.js поставить DETAIL.zhk = true. Пока адрес ведёт на вкладку «Новостройки» каталога. -->
-  <script>location.replace('objects.html?type=new');</script>
-  <div class="wrap wrap-wide py-10"><p>Новостройки — в <a class="link" href="objects.html?type=new">каталоге</a>.</p></div>
-  <template data-later="complex">
+  <!-- Страница ЖК (ответы заказчика на вопросы 5–9, 2026-12-11): без шахматки и статусов квартир.
+       Порядок: фото и сводка → акции и скидки → условия покупки → дома и планировки (дом выбирается кнопкой,
+       если дом один — кнопок нет) → о комплексе → карта с инфраструктурой рядом (как на Этажах).
+       Окно планировки вместо отдельной страницы квартиры. Контакт — общий телефон офиса и обратный звонок.
+       Данные — assets/js/data.js (complexes), логика — catalog.js → initComplex. -->
   <div data-cx-root>
     <section class="od-top" aria-labelledby="cx-title">
       <div class="wrap wrap-wide">
-        <nav aria-label="Навигационная цепочка"><ol class="crumbs crumbs--chev" data-cx-crumbs><li><a href="index.html" class="inline-flex items-center gap-2"><svg class="h-[18px] w-[18px]" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</a></li><li><a href="objects.html?type=new">Новостройки</a></li></ol></nav>
+        <nav aria-label="Навигационная цепочка"><ol class="crumbs crumbs--chev" data-cx-crumbs><li><a href="index.html" class="inline-flex items-center gap-2"><svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</a></li><li><a href="newbuildings.html">Новостройки</a></li></ol></nav>
         <div class="od-hero">
           <div class="od-hero-gallery" data-cx-gallery></div>
           <div class="od-hero-info">
             <h1 id="cx-title" class="od-title" data-cx-title>Жилой комплекс</h1>
-            <p class="od-dev" data-cx-dev></p>
             <p class="od-address" data-cx-address></p>
+            <p class="od-dev" data-cx-dev></p>
             <div class="od-pricebox" data-cx-price></div>
             <ul class="cx-facts" data-cx-facts></ul>
             <div class="od-actions" data-cx-actions></div>
@@ -126,105 +120,70 @@
       </div>
     </section>
 
-    <section class="od-body" aria-label="О проекте и расположение">
+    <!-- Акции и скидки: раскрывается по нажатию (заказчик). Пустой текст — блок не показывается -->
+    <section class="cx-promo-sec" aria-label="Акции и скидки" data-cx-promo-sec>
+      <div class="wrap wrap-wide">
+        <details class="cx-promo">
+          <summary class="cx-promo-sum"><span class="cx-promo-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span class="cx-promo-t">Акции и скидки</span><svg class="cx-promo-chev" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="cx-promo-body" data-cx-promo></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="cx-cond-sec" aria-labelledby="cx-cond-title">
+      <div class="wrap wrap-wide">
+        <h2 id="cx-cond-title" class="od-h2">Условия покупки</h2>
+        <p class="cx-sub">Доступные в этом комплексе способы покупки выделены. Нажмите, чтобы узнать условия.</p>
+        <ul class="cond-cards" data-cx-cond></ul>
+      </div>
+    </section>
+
+    <section id="cx-houses" class="cx-houses-sec scroll-mt-28" aria-labelledby="cx-houses-title">
+      <div class="wrap wrap-wide">
+        <h2 id="cx-houses-title" class="od-h2">Дома и планировки</h2>
+        <div class="cx-house-tabs" role="group" aria-label="Дом" data-cx-house-tabs></div>
+        <div class="cx-house" data-cx-house></div>
+        <div class="cx-rooms" role="group" aria-label="Комнат" data-cx-rooms></div>
+        <ul class="plan-grid" data-cx-plans></ul>
+        <p class="cx-sub" hidden data-cx-plans-empty>В этом доме нет планировок с таким количеством комнат.</p>
+        <p class="cx-note">Цены и наличие планировок меняются, актуальные уточняйте в офисе. Информация на сайте не является публичной офертой.</p>
+      </div>
+    </section>
+
+    <!-- Квартиры этого ЖК от частных продавцов (CRM). Заказчик, ответ 2: «на подумать», не обязательно. Нет квартир — блока нет -->
+    <section class="cx-private-sec" aria-labelledby="cx-private-title" data-cx-private-sec>
+      <div class="wrap wrap-wide">
+        <h2 id="cx-private-title" class="od-h2">Квартиры в этом комплексе от частных продавцов</h2>
+        <p class="cx-sub">Готовые квартиры из базы агентства, которые продают владельцы.</p>
+        <ul class="cat-grid cx-private" data-cx-private></ul>
+      </div>
+    </section>
+
+    <section class="od-body" aria-label="О комплексе и расположение">
       <div class="wrap wrap-wide od-grid">
-        <section class="od-panel" aria-labelledby="cx-about-title">
-          <h2 id="cx-about-title" class="od-h2">О проекте</h2>
+        <section class="od-panel cx-about" aria-labelledby="cx-about-title">
+          <h2 id="cx-about-title" class="od-h2">О комплексе</h2>
           <div class="od-text" data-cx-desc></div>
           <div class="od-feat od-feat--inpanel" data-cx-feat></div>
         </section>
         <section class="od-panel od-panel--map" aria-labelledby="cx-map-title" data-cx-map-sec id="od-map">
           <div class="od-loc">
-            <h2 id="cx-map-title" class="od-h2">Расположение</h2>
-            <div data-cx-loc></div>
-            <p class="od-map-note">На карте показан район. Точный адрес сообщит специалист.</p>
+            <h2 id="cx-map-title" class="od-h2">Расположение и что рядом</h2>
+            <div class="poi-filter" role="group" aria-label="Что показать на карте" data-cx-poi-filter></div>
+            <ul class="poi-list" aria-live="polite" data-cx-poi></ul>
           </div>
           <div class="od-map" data-map></div>
         </section>
       </div>
     </section>
-
-    <!-- Схема дома (ТЗ, п. 9): подъезды, доступные и занятые квартиры цветом. Клетка — кнопка, открывает окно квартиры -->
-    <section id="cx-scheme" class="cx-scheme-sec scroll-mt-28" aria-labelledby="cx-scheme-title" data-cx-scheme-sec>
-      <div class="wrap wrap-wide">
-        <div class="cx-scheme-head">
-          <h2 id="cx-scheme-title" class="od-h2">Схема дома</h2>
-          <ul class="sch-legend" aria-label="Обозначения">
-            <li><i class="is-free"></i>Свободно</li>
-            <li><i class="is-reserved"></i>Забронировано</li>
-            <li><i class="is-sold"></i>Продано</li>
-            <li><i class="is-not_sale"></i>Не в продаже</li>
-          </ul>
-        </div>
-        <div class="cx-scheme-tools">
-          <div class="chip-row" role="group" aria-label="Корпус" data-cx-buildings></div>
-          <div class="cx-scheme-ent">
-            <label class="sr-only" for="cx-entrance">Подъезд</label>
-            <select id="cx-entrance" class="control" data-cx-entrance></select>
-          </div>
-        </div>
-        <p class="cx-scheme-note" data-cx-scheme-note></p>
-        <div class="cx-scheme-layout">
-          <div class="sch" data-cx-scheme></div>
-          <figure class="sch-photo" data-cx-scheme-photo></figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="cx-apts" class="cx-apts scroll-mt-28" aria-labelledby="cx-apts-title">
-      <div class="wrap wrap-wide">
-        <div class="cx-apts-head">
-          <h2 id="cx-apts-title" class="od-h2">Квартиры в этом доме</h2>
-          <p class="cat-count" aria-live="polite" data-cx-count></p>
-        </div>
-        <form class="cx-filter" novalidate data-cx-form aria-label="Фильтр квартир">
-          <fieldset class="cx-filter-group">
-            <legend class="flt-legend">Комнатность</legend>
-            <div class="flt-chips" data-cx-rooms></div>
-          </fieldset>
-          <fieldset class="cx-filter-group">
-            <legend class="flt-legend">Стоимость, ₽</legend>
-            <div class="flt-range">
-              <label class="sr-only" for="cx-price-from">Цена от</label><input id="cx-price-from" name="price_from" class="control" inputmode="numeric" autocomplete="off" placeholder="от" data-money>
-              <label class="sr-only" for="cx-price-to">Цена до</label><input id="cx-price-to" name="price_to" class="control" inputmode="numeric" autocomplete="off" placeholder="до" data-money>
-            </div>
-          </fieldset>
-          <fieldset class="cx-filter-group">
-            <legend class="flt-legend">Площадь, м²</legend>
-            <div class="flt-range">
-              <label class="sr-only" for="cx-area-from">Площадь от</label><input id="cx-area-from" name="area_from" class="control" inputmode="numeric" autocomplete="off" placeholder="от" data-num>
-              <label class="sr-only" for="cx-area-to">Площадь до</label><input id="cx-area-to" name="area_to" class="control" inputmode="numeric" autocomplete="off" placeholder="до" data-num>
-            </div>
-          </fieldset>
-          <button type="button" class="nb-reset cx-filter-reset" data-cx-reset>Сбросить</button>
-        </form>
-        <ul class="apt-grid" data-cx-list></ul>
-        <div class="cat-empty" hidden data-cx-empty>
-          <p class="cat-empty-title">Под эти условия квартир нет</p>
-          <p class="cat-empty-text">Измените комнатность, бюджет или площадь. Если нужная квартира забронирована, специалист сообщит, когда она освободится.</p>
-          <div class="cat-empty-actions"><button type="button" class="btn btn-dark" data-cx-reset>Сбросить фильтры</button></div>
-        </div>
-        <div class="cx-more-wrap"><button type="button" class="btn btn-outline" hidden data-cx-more>Показать ещё</button></div>
-      </div>
-    </section>
-
-    <section class="cx-plans" aria-labelledby="cx-plans-title" data-cx-plans-sec>
-      <div class="wrap wrap-wide">
-        <h2 id="cx-plans-title" class="od-h2">Планировки</h2>
-        <p class="cx-plans-note">Схемы показывают расположение комнат. Точные размеры — в планировке от застройщика, её пришлёт специалист.</p>
-        <div class="cx-plan-tabs" role="tablist" aria-label="Планировки по комнатности" data-cx-plan-tabs></div>
-        <div data-cx-plan-panels></div>
-      </div>
-    </section>
   </div>
 
-  <!-- Окно квартиры: открывают клетки схемы и карточки квартир -->
+  <!-- Окно планировки (заказчик: отдельная страница квартиры не нужна) -->
   <dialog class="sheet apt-dialog" aria-labelledby="apt-title" data-apt-dialog>
     <div class="apt-dialog-inner">
-      <button type="button" class="apt-dialog-close" data-dialog-close aria-label="Закрыть"><svg class="h-5 w-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <button type="button" class="apt-dialog-close" data-dialog-close aria-label="Закрыть"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       <figure class="apt-dialog-plan" data-apt-plan></figure>
       <div class="apt-dialog-body">
-        <p data-apt-status></p>
         <h2 id="apt-title" class="apt-dialog-title" data-apt-title></h2>
         <p class="apt-dialog-sub" data-apt-sub></p>
         <p class="apt-dialog-price price" data-apt-price></p>
@@ -237,16 +196,13 @@
 
   <section class="od-missing" hidden data-cx-missing aria-labelledby="cx-missing-title">
     <div class="wrap wrap-wide">
-      <nav aria-label="Навигационная цепочка"><ol class="crumbs crumbs--chev"><li><a href="index.html" class="inline-flex items-center gap-2"><svg class="h-[18px] w-[18px]" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</a></li><li><a href="objects.html?type=new">Новостройки</a></li></ol></nav>
       <h1 id="cx-missing-title" class="page-title od-title mt-8">Жилой комплекс не найден</h1>
       <p class="mt-4 max-w-[36rem] text-[17px] text-muted">Возможно, ссылка устарела. Все жилые комплексы — в разделе новостроек.</p>
-      <a href="objects.html?type=new" class="btn btn-dark mt-7">Все новостройки</a>
+      <a href="newbuildings.html" class="btn btn-dark mt-7">Все новостройки</a>
     </div>
   </section>
 
   <noscript><div class="wrap wrap-wide py-10"><p>Чтобы увидеть жилой комплекс, включите JavaScript.</p></div></noscript>
-
-  </template>
 
 <section id="consultation" class="pb-16 lg:pb-20" aria-labelledby="cons-title">
   <div class="wrap wrap-wide">
@@ -305,18 +261,15 @@
           <a href="https://vk.ru/polezno_12" target="_blank" rel="noopener" class="inline-flex items-center gap-2 whitespace-nowrap rounded-ctl border border-line-on-dark px-4 py-2.5 font-medium hover:border-brand-on-dark">
             Группа ВКонтакте<svg class="h-4 w-4 text-brand-on-dark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
           </a>
-          <!-- PLACEHOLDER: адрес MAX заказчик не сообщил — заглушка; заменить href и убрать data-stub -->
-          <a href="#" data-stub="MAX агентства" class="inline-flex items-center gap-2 whitespace-nowrap rounded-ctl border border-line-on-dark px-4 py-2.5 font-medium hover:border-brand-on-dark">
-            Канал в MAX<svg class="h-4 w-4 text-brand-on-dark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-          </a>
         </div>
       </div>
       <nav aria-label="Разделы сайта">
         <h2 class="text-[13px] font-medium text-muted-on-dark">Разделы</h2>
         <ul class="mt-4 space-y-2.5">
           <li><a class="hover:text-brand-on-dark" href="objects.html">Наши объекты</a></li>
-          <li><a class="hover:text-brand-on-dark" href="objects.html?type=new">Новостройки</a></li>
-          <li><a class="hover:text-brand-on-dark" href="objects.html?type=house">Дома</a></li>
+          <li><a class="hover:text-brand-on-dark" href="newbuildings.html">Новостройки</a></li>
+          <li><a class="hover:text-brand-on-dark" href="construction.html">Строительство</a></li>
+          <li><a class="hover:text-brand-on-dark" href="services.html">Услуги</a></li>
           <li><a class="hover:text-brand-on-dark" href="team.html">Наша команда</a></li>
           <li><a class="hover:text-brand-on-dark" href="about.html">Об агентстве</a></li>
           <li><a class="hover:text-brand-on-dark" href="blog.html">Блог</a></li>
@@ -359,11 +312,10 @@
   <button type="button" class="ask-toast-btn" aria-haspopup="dialog" aria-controls="callback" data-ask-open><svg class="h-[18px] w-[18px] flex-none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Оставьте телефон</button>
 </aside>
 
-<!-- Плавающая кнопка: по клику раскрывает способы связи. PLACEHOLDER: MAX — заглушка до получения аккаунта -->
+<!-- Плавающая кнопка: по клику раскрывает способы связи. MAX у агентства нет (заказчик, 2026-12-11) -->
 <div class="fab-wrap" data-fab>
   <ul class="fab-menu" id="fab-menu" data-fab-menu hidden>
     <li><a class="fab-item" href="https://vk.ru/polezno_12" target="_blank" rel="noopener"><span class="fab-item-label">ВКонтакте</span><span class="fab-item-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></span></a></li>
-    <li><a class="fab-item" href="#" data-stub="MAX агентства"><span class="fab-item-label">MAX</span><span class="fab-item-icon"><span class="fab-max" aria-hidden="true"></span></span></a></li>
     <li><button type="button" class="fab-item" aria-haspopup="dialog" aria-controls="callback" data-fab-callback><span class="fab-item-label">Обратный звонок</span><span class="fab-item-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></button></li>
   </ul>
   <button type="button" class="fab" aria-expanded="false" aria-controls="fab-menu" data-fab-toggle>
@@ -437,7 +389,7 @@
       <button type="button" class="-mr-2 -mt-2 grid h-11 w-11 flex-none place-items-center rounded-full hover:bg-paper" data-dialog-close aria-label="Закрыть"><svg class="h-5 w-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
     </div>
     <form class="mt-2 space-y-4" novalidate data-lead-form="callback">
-      <p class="text-[15px] text-muted">Оставьте номер — специалист офиса позвонит в рабочее время.</p>
+      <p class="text-[15px] text-muted">Оставьте номер и выберите, когда вам удобно поговорить.</p>
       <input type="hidden" name="intent" value="Обратный звонок">
       <input type="hidden" name="source" value="Страница ЖК — плавающая кнопка">
       <div>
@@ -448,6 +400,17 @@
       <div>
         <label class="field-label" for="cb-name">Имя <span class="font-normal">(необязательно)</span></label>
         <input id="cb-name" name="name" class="control" autocomplete="given-name">
+      </div>
+      <!-- Удобное время звонка (заказчик, 2026-12-11, вопрос 12). PLACEHOLDER: интервалы по часам работы офиса — уточнить, когда заказчик пришлёт график -->
+      <div>
+        <label class="field-label" for="cb-time">Когда удобно позвонить</label>
+        <select id="cb-time" name="time" class="control">
+          <option value="как можно скорее">Как можно скорее</option>
+          <option value="утром, с 9 до 12">Утром, 9:00–12:00</option>
+          <option value="днём, с 12 до 15">Днём, 12:00–15:00</option>
+          <option value="вечером, с 15 до 19">Вечером, 15:00–19:00</option>
+          <option value="в субботу, с 10 до 16">В субботу, 10:00–16:00</option>
+        </select>
       </div>
       <div class="hidden" aria-hidden="true"><label>Не заполняйте это поле <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div>
@@ -461,7 +424,7 @@
     </form>
     <div class="hidden pt-2" role="status" tabindex="-1" data-lead-success>
       <p class="text-[17px] font-semibold">Заявка принята</p>
-      <p class="mt-1 text-[15px] text-muted">Перезвоним в рабочее время. Тема: <b class="font-semibold text-ink" data-lead-intent></b>.</p>
+      <p class="mt-1 text-[15px] text-muted">Перезвоним <span data-lead-time>в рабочее время</span>. Тема: <b class="font-semibold text-ink" data-lead-intent></b>.</p>
       <button type="button" class="btn btn-outline mt-5 w-full" data-dialog-close>Закрыть</button>
     </div>
   </div>

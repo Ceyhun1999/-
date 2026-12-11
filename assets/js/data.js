@@ -5,7 +5,8 @@
                  поля названы по смыслу тегов фида (area/living-space/kitchen-space, floor/floors-total,
                  building-type, renovation, balcony, bathroom-unit, window-view, location/*, sales-agent/*).
                  Спорные значения фида (lift=0, bathroom-unit=2) не трактуются, пока BISHOP не даст спецификацию.
-   - complexes — ручной ввод через админку (ЖК не приходят из CRM), квартиры и статусы обновляют вручную.
+   - complexes — ручной ввод через админку (ЖК не приходят из CRM): дома и планировки, без отдельных квартир и статусов.
+   - projects  — проекты строительства домов и бань, ручной ввод через админку (раздел «Строительство»).
    - agents    — локальные профили; привязка к объекту по sales-agent (ФИО/телефон/email), иначе — общий телефон офиса.
    Laravel/Blade: этот объект заменяется JSON, который отдаёт контроллер (@json($catalog)), разметка карточек — Blade-партиал. */
 (function () {
@@ -176,71 +177,109 @@
       text: 'Кирпичный дом 168 м² с гаражом на участке 10 соток.' },
     { id: 'demo-124', type: 'flat', price: 5600000, rooms: 2, area: 56, living: 31, kitchen: 10, floor: 4, floors: 10, district: 'Заречный', address: 'Заречный район', building: 'Панельный', renovation: 'Евроремонт', balcony: 'Балкон', bathroom: 'Раздельный', lift: 'Пассажирский', images: [IMG.living, IMG.blueKitchen, IMG.bedroom], agent: 'sokolova', created: '2026-09-25',
       text: 'Двухкомнатная квартира с ремонтом в Заречном районе.' },
-    // Бани — демо-объекты для вкладки «Бани» (PLACEHOLDER: формат раздела и источник данных клиент ещё не подтвердил)
-    { id: 'demo-125', city: 'Медведевский район', region: 'Республика Марий Эл', type: 'banya', price: 1450000, area: 24, land: 6, district: 'Пригород', address: 'Медведевский район', material: 'Брус', heating: 'Дровяная печь', utilities: ['Электричество', 'Скважина'], images: [], agent: null, created: '2026-11-22',
-      text: 'Баня 24 м² на участке 6 соток: парная, моечная и комната отдыха с большим окном. Можно использовать как гостевой дом на лето.', features: ['Парная, моечная, комната отдыха', 'Печь-каменка'] },
-    { id: 'demo-126', city: 'Кокшайск', region: 'Республика Марий Эл', type: 'banya', price: 2300000, area: 36, land: 8, district: 'Пригород', address: 'Кокшайск', material: 'Оцилиндрованное бревно', heating: 'Дровяная печь', utilities: ['Электричество', 'Скважина', 'Септик'], images: [], agent: null, created: '2026-11-19',
-      text: 'Баня из бревна у воды, 36 м², на участке 8 соток. Терраса, парная и комната отдыха.', features: ['Терраса', 'Рядом река'] },
-    { id: 'demo-127', city: 'Медведевский район', region: 'Республика Марий Эл', type: 'banya', price: 690000, area: 9, district: 'Пригород', address: 'Медведевский район', material: 'Кедр', heating: 'Электрокаменка', images: [], agent: null, created: '2026-11-14',
-      text: 'Готовая баня-бочка 9 м² с доставкой и установкой на вашем участке.', features: ['Доставка и установка', 'Без фундамента'] },
+    // Коммерческая недвижимость и гаражи — типы выгрузки CRM (ответ заказчика на вопрос 1, 2026-12-11). PLACEHOLDER: демо-записи
+    { id: 'demo-128', type: 'commercial', purpose: 'Офисное помещение', price: 5400000, area: 64, floor: 1, floors: 5, district: 'Центр', address: 'ул. Комсомольская', images: [], agent: 'sokolova', created: '2026-11-21',
+      text: 'Помещение 64 м² на первом этаже с отдельным входом с улицы. Подходит под офис или салон услуг.' },
+    { id: 'demo-129', type: 'commercial', purpose: 'Торговое помещение', price: 9200000, area: 118, floor: 1, floors: 9, district: 'Заречный', address: 'Заречный район', images: [], agent: null, created: '2026-11-09',
+      text: 'Торговое помещение 118 м² на первом этаже жилого дома, витринные окна.' },
+    { id: 'demo-130', type: 'garage', price: 450000, area: 22, district: 'Гомзово', address: 'ГСК в Гомзово', material: 'Кирпич', images: [], agent: null, created: '2026-11-16',
+      text: 'Кирпичный гараж 22 м² со смотровой ямой и погребом, есть электричество.' },
+    { id: 'demo-131', type: 'garage', price: 690000, area: 28, district: 'Центр', address: 'ГСК у ул. Волкова', material: 'Кирпич', images: [], agent: 'sokolova', created: '2026-10-30',
+      text: 'Гараж 28 м² в охраняемом кооперативе.' },
   ];
 
-  // ЖК. Застройщик, срок сдачи и класс не заполнены: данных нет, интерфейс эти поля не показывает.
-  // Схема дома (ТЗ, п. 9): корпуса → подъезды → этажи → квартиры со статусами. Структура ниже — демонстрационная,
-  // квартиры генерируются из неё детерминированно; в рабочей версии корпуса и квартиры заводят в админке,
-  // а статусы (free / reserved / sold / not_sale) обновляют вручную. PLACEHOLDER: названия ЖК — рабочие, по району.
+  // ЖК — ручной ввод в админке (ответ заказчика на вопросы 5–9, 2026-12-11). Шахматки и статусов отдельных квартир нет:
+  // ЖК → дома (позиции) → планировки. Каждую квартиру не заводят и не отслеживают.
+  // Поля ЖК: город, название, адрес, застройщик (необязательно; ссылки на сайт застройщика нет), описание, фото с подписями, видео (необязательно),
+  // условия покупки (true — доступно, false — нет), акции и скидки (текст), инфраструктура рядом для карты.
+  // Поля дома: название, этажность, срок сдачи, класс жилья, парковка, описание, планировки.
+  // Поля планировки: схема (фото), комнаты, общая площадь, вид отделки, цена «от».
+  // PLACEHOLDER: все ЖК, дома, цены, акции и объекты рядом — демонстрационные; названия ЖК — рабочие, по району.
+  const FINISH = { none: 'Без отделки', pre: 'Предчистовая', full: 'Чистовая' };
   const PLAN = { 0: 'plan-studio', 1: 'plan-1k', 2: 'plan-2k', 3: 'plan-3k' };
-  const AREA = { 0: 26.5, 1: 38.5, 2: 58, 3: 74 };
-  const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i += 1) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; };
-  function buildApartments(c) {
-    const list = [];
-    c.buildings.forEach((b) => {
-      for (let e = 1; e <= b.entrances; e += 1) {
-        for (let f = 1; f <= b.floors; f += 1) {
-          b.layout.forEach((rooms, i) => {
-            const id = `${c.id}-${b.id}-${e}-${f}-${i + 1}`;
-            const r = hash(id);
-            const num = (e - 1) * b.floors * b.layout.length + (f - 1) * b.layout.length + i + 1;
-            const area = Math.round((AREA[rooms] + (hash(id + 'a') - 0.5) * 4) * 10) / 10;
-            const status = r < 0.5 ? 'free' : r < 0.62 ? 'reserved' : r < 0.88 ? 'sold' : 'not_sale';
-            // цена: за м² дороже с этажом и в маленьких квартирах
-            const sqm = c.sqm * (1 + (f - 1) * 0.006) * (rooms === 0 ? 1.08 : rooms === 1 ? 1.03 : 1);
-            list.push({ id, num, building: b.id, entrance: e, floor: f, pos: i + 1, rooms, area, price: Math.round(area * sqm / 10000) * 10000, status, plan: PLAN[rooms] });
-          });
-        }
-      }
-    });
-    return list;
-  }
+  const pl = (id, rooms, area, finish, price) => ({ id, rooms, area, finish: FINISH[finish], price, plan: PLAN[Math.min(rooms, 3)] });
+  // Фото и видео ЖК — одна лента. Видео: { ...IMG.x (обложка), alt: 'подпись', video: 'ссылка на .mp4 или ссылка для встраивания VK Видео / Rutube' }.
+  // poi: инфраструктура рядом — type из POI в catalog.js (school, kids, bus, shop, park, med), название, время пешком, сдвиг от точки ЖК.
   const complexes = [
-    { id: 'zhk-zarechny', name: 'Новый дом в Заречном', district: 'Заречный', address: 'Заречный район', developer: null, deadline: null, cls: null, buildingType: 'Монолитно-кирпичный', sqm: 112000,
-      images: [IMG.nbSunset, IMG.nbGreen, IMG.balconies, IMG.whiteBlock, IMG.nbGlass, U.brickBlock, U.kitchenLiving, U.livingModern, U.bedroom, U.bathroom],
-      text: 'Квартал в Заречном районе: несколько домов вокруг общего двора с дорожками и озеленением. В продаже квартиры от студий до трёхкомнатных.\nСпециалист офиса покажет квартиры, расскажет о сделке и поможет с ипотекой.',
-      features: ['Двор без машин', 'Детская и спортивная площадки', 'Отделка в части квартир'], nearby: ['Школа и детский сад в районе', 'Набережная Малой Кокшаги', 'Магазины на первых этажах'],
-      buildings: [
-        { id: 'k1', name: 'Корпус 1', floors: 9, entrances: 3, layout: [1, 2, 3, 0] },
-        { id: 'k2', name: 'Корпус 2', floors: 7, entrances: 2, layout: [2, 1, 1, 2] },
-      ] },
-    { id: 'zhk-sombathey', name: 'Дом у парка в Сомбатхее', district: 'Сомбатхей', address: 'мкр. Сомбатхей', developer: null, deadline: null, cls: null, buildingType: 'Кирпичный', sqm: 106000,
-      images: [IMG.nbGreen, IMG.balconies, IMG.nbGlass, IMG.newbuild, U.ruBrick, U.livingWhite, U.dining, U.bathroom],
-      text: 'Кирпичный дом в Сомбатхее рядом с парком. Квартиры с чистовой отделкой и лоджиями.',
-      features: ['Чистовая отделка', 'Лоджии во всех квартирах'], nearby: ['Парк в пешей доступности', 'Торговый центр'],
-      buildings: [
-        { id: 'k1', name: 'Корпус 1', floors: 7, entrances: 2, layout: [1, 2, 3] },
-      ] },
-    { id: 'zhk-9mkr', name: 'Дом в 9-м микрорайоне', district: '9-й микрорайон', address: '9-й микрорайон', developer: null, deadline: null, cls: null, buildingType: 'Монолитный', sqm: 104000,
-      images: [IMG.whiteBlock, IMG.newbuild, IMG.nbGlass, U.darkTower, U.ruHighrise, U.livingBright, U.bathroom],
-      text: 'Монолитный дом в 9-м микрорайоне. Квартиры без отделки: планировку можно сделать под себя.',
-      features: ['Квартиры без отделки'], nearby: ['Школа и поликлиника в микрорайоне'],
-      buildings: [
-        { id: 'k1', name: 'Корпус 1', floors: 12, entrances: 1, layout: [0, 1, 2, 1] },
-      ] },
+    { id: 'zhk-zarechny', name: 'Новый дом в Заречном', city: 'Йошкар-Ола', district: 'Заречный', address: 'Заречный район', developer: null,
+      images: [
+        { ...IMG.nbSunset, alt: 'Двор комплекса на закате: дома, дорожки и озеленение' },
+        { ...IMG.nbGreen, alt: 'Дом 1 со стороны улицы' },
+        { ...IMG.balconies, alt: 'Фасад с балконами' },
+        { ...U.kitchenLiving, alt: 'Кухня-гостиная в квартире с чистовой отделкой' },
+        { ...U.bathroom, alt: 'Санузел с чистовой отделкой' },
+      ],
+      text: 'Квартал в Заречном районе: два дома вокруг общего двора с дорожками и озеленением.\nВ продаже студии и квартиры до трёх комнат, часть — с чистовой отделкой.',
+      features: ['Двор без машин', 'Детская и спортивная площадки', 'Лифты в каждом подъезде'],
+      conditions: { base: true, family: true, it: true, military: false, tranche: true, installment: false, tradein: true },
+      promo: 'Скидка 3% при полной оплате до 31 декабря.\nПри покупке по семейной ипотеке — кладовая в подарок.',
+      houses: [
+        { id: 'd1', name: 'Дом 1', floors: 9, deadline: 'IV квартал 2026', cls: 'Комфорт', parking: 'Открытая парковка во дворе',
+          text: 'Девятиэтажный дом с видом на набережную. Сдача в конце 2026 года.',
+          plans: [pl('d1-s', 0, 26.5, 'none', 2980000), pl('d1-1', 1, 38.5, 'pre', 4220000), pl('d1-2', 2, 58, 'full', 6290000), pl('d1-3', 3, 74, 'full', 8110000)] },
+        { id: 'd2', name: 'Дом 2', floors: 7, deadline: 'II квартал 2027', cls: 'Комфорт', parking: 'Подземный паркинг',
+          text: 'Семиэтажный дом в глубине квартала, рядом с детской площадкой.',
+          plans: [pl('d2-1', 1, 36.5, 'none', 3890000), pl('d2-1b', 1, 41, 'pre', 4390000), pl('d2-2', 2, 56, 'pre', 5950000)] },
+      ],
+      poi: [['school', 'Школа', '8 минут пешком', [0.0042, -0.0051]], ['kids', 'Детский сад', '5 минут пешком', [-0.0026, 0.0038]],
+        ['shop', 'Супермаркет', '3 минуты пешком', [0.0012, 0.0024]], ['park', 'Набережная Малой Кокшаги', '10 минут пешком', [0.0068, 0.0012]], ['med', 'Поликлиника', '12 минут пешком', [-0.0058, -0.0047]],
+        ['bus', 'Остановка автобуса', '4 минуты пешком', [-0.0018, -0.0031]], ['kids', 'Детский сад', '9 минут пешком', [0.0051, 0.0042]]] },
+    { id: 'zhk-sombathey', name: 'Дом у парка в Сомбатхее', city: 'Йошкар-Ола', district: 'Сомбатхей', address: 'мкр. Сомбатхей', developer: null,
+      images: [
+        { ...IMG.nbGreen, alt: 'Кирпичный дом среди деревьев' },
+        { ...IMG.nbGlass, alt: 'Лоджии со стеклянным ограждением' },
+        { ...U.livingWhite, alt: 'Гостиная в квартире с чистовой отделкой' },
+        { ...U.dining, alt: 'Обеденная зона у окна' },
+      ],
+      text: 'Кирпичный дом в Сомбатхее рядом с парком. Все квартиры — с лоджиями и чистовой отделкой.',
+      features: ['Чистовая отделка', 'Лоджии во всех квартирах'],
+      conditions: { base: true, family: true, it: false, military: true, tranche: false, installment: true, tradein: false },
+      promo: '',
+      houses: [
+        { id: 'd1', name: 'Дом 1', floors: 7, deadline: 'Дом сдан', cls: 'Комфорт', parking: 'Открытая парковка',
+          text: 'Дом сдан, можно сразу делать ремонт и въезжать.',
+          plans: [pl('s-1', 1, 36.6, 'full', 4130000), pl('s-2', 2, 56.7, 'full', 6150000), pl('s-3', 3, 72.8, 'full', 7820000)] },
+      ],
+      poi: [['park', 'Парк', '2 минуты пешком', [0.0021, -0.0035]], ['shop', 'Торговый центр', '7 минут пешком', [-0.0039, 0.0044]], ['school', 'Школа', '9 минут пешком', [0.0049, 0.0031]], ['bus', 'Остановка автобуса', '3 минуты пешком', [-0.0016, -0.0022]]] },
+    { id: 'zhk-9mkr', name: 'Дом в 9-м микрорайоне', city: 'Йошкар-Ола', district: '9-й микрорайон', address: '9-й микрорайон', developer: null,
+      images: [
+        { ...IMG.whiteBlock, alt: 'Белый монолитный дом с балконами' },
+        { ...IMG.newbuild, alt: 'Дом со стороны двора' },
+        { ...U.livingBright, alt: 'Квартира без отделки: свободная планировка' },
+      ],
+      text: 'Монолитный дом в 9-м микрорайоне. Квартиры без отделки — планировку можно сделать под себя.',
+      features: ['Квартиры без отделки', 'Высокие потолки'],
+      conditions: { base: true, family: true, it: true, military: false, tranche: false, installment: true, tradein: true },
+      promo: 'Рассрочка без переплаты до конца строительства при первом взносе от 30%.',
+      houses: [
+        { id: 'd1', name: 'Дом 1', floors: 12, deadline: 'III квартал 2027', cls: 'Комфорт', parking: 'Наземная парковка',
+          text: 'Двенадцатиэтажный монолитный дом.',
+          plans: [pl('m-s', 0, 24.6, 'none', 2830000), pl('m-1', 1, 36.7, 'none', 4040000), pl('m-2', 2, 56.1, 'none', 5980000)] },
+      ],
+      poi: [['school', 'Школа', '6 минут пешком', [0.0031, 0.0042]], ['kids', 'Детский сад', '4 минуты пешком', [-0.0022, -0.0029]], ['med', 'Поликлиника', '8 минут пешком', [0.0047, -0.0038]], ['shop', 'Супермаркет', '2 минуты пешком', [-0.0012, 0.0019]], ['bus', 'Остановка автобуса', '3 минуты пешком', [0.0019, -0.0012]]] },
   ];
-  complexes.forEach((c) => { c.apartments = buildApartments(c); });
+  // Сводные значения для списков и карточек
+  complexes.forEach((c) => {
+    c.plans = c.houses.flatMap((h) => h.plans.map((p) => ({ ...p, house: h.id })));
+  });
+
+  // Строительство: проекты домов и бань под ключ (ответы заказчика на вопросы 4, 11 и блок «Строительство ИЖС», 2026-12-11).
+  // Заводятся вручную в админке; готовые дома и бани здесь не продаются. PLACEHOLDER: все проекты, цены и сроки — демонстрационные.
+  // finish: какие варианты отделки есть у проекта (черновая / предчистовая / чистовая) — для будущей страницы проекта.
+  const projects = [
+    { id: 'pr-house-96', kind: 'house', name: 'Одноэтажный дом с террасой', area: 96, floors: 1, material: 'Газобетон', foundation: 'Монолитная плита', garage: false, term: '4 месяца', priceFrom: 4900000, finish: ['rough', 'prefinal', 'final'], images: [IMG.houseWhite, U.woodHouseField] },
+    { id: 'pr-house-120', kind: 'house', name: 'Дом в два этажа для семьи', area: 120, floors: 2, material: 'Газобетон', foundation: 'Ленточный', garage: false, term: '5 месяцев', priceFrom: 6300000, finish: ['rough', 'prefinal', 'final'], images: [IMG.forestHouse, U.treeHouse] },
+    { id: 'pr-house-142', kind: 'house', name: 'Кирпичный дом с гаражом', area: 142, floors: 2, material: 'Кирпич', foundation: 'Ленточный', garage: true, term: '7 месяцев', priceFrom: 8700000, finish: ['rough', 'final'], images: [U.brickHouse, IMG.houseLilac] },
+    { id: 'pr-house-84', kind: 'house', name: 'Каркасный дом для дачи', area: 84, floors: 1, material: 'Каркас', foundation: 'Свайно-винтовой', garage: false, term: '3 месяца', priceFrom: 3600000, finish: ['rough', 'prefinal'], images: [IMG.houseWood, U.cabin] },
+    { id: 'pr-banya-24', kind: 'banya', name: 'Баня с комнатой отдыха', area: 24, floors: 1, material: 'Брус', foundation: 'Свайно-винтовой', garage: false, term: '1,5 месяца', priceFrom: 1250000, finish: ['rough', 'final'], images: [im('assets/img/photos/cat-banya-640.webp', 'assets/img/photos/cat-banya.webp', 'Парная бани, отделанная деревом')] },
+    { id: 'pr-banya-36', kind: 'banya', name: 'Баня с террасой', area: 36, floors: 1, material: 'Оцилиндрованное бревно', foundation: 'Ленточный', garage: false, term: '2 месяца', priceFrom: 1950000, finish: ['rough', 'final'], images: [] },
+    { id: 'pr-banya-16', kind: 'banya', name: 'Компактная баня для дачи', area: 16, floors: 1, material: 'Каркас', foundation: 'Свайно-винтовой', garage: false, term: '1 месяц', priceFrom: 780000, finish: ['rough', 'final'], images: [] },
+  ];
   objects.forEach((o) => { if (EXTRA[o.id]) o.images = o.images.concat(EXTRA[o.id]); });
 
   objects.forEach((o) => { if (!o.geo && GEO[o.district]) o.geo = GEO[o.district]; });
   complexes.forEach((c) => { if (!c.geo && GEO[c.district]) c.geo = GEO[c.district]; });
+  complexes.forEach((c) => { c.poi = (c.poi || []).map(([type, name, walk, d]) => ({ type, name, walk, geo: c.geo ? [c.geo[0] + d[0], c.geo[1] + d[1]] : null })); });
 
-  window.PL_DATA = { objects, complexes, agents, office, districts: Object.keys(GEO) };
+  window.PL_DATA = { objects, complexes, projects, agents, office, districts: Object.keys(GEO) };
 })();

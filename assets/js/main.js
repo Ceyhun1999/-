@@ -125,17 +125,28 @@ function initSearch() {
   const form = $('[data-search]');
   if (!form) return;
   const err = $('[data-search-error]', form);
-  // Вкладки «Купить / Новостройки» синхронизированы со списком «Тип недвижимости»
+  // Вкладки «Объекты / Новостройки / Строительство» выбирают раздел. Список «Тип» меняется под раздел,
+  // лишние поля отключаются (а не прячутся), чтобы сетка формы не прыгала.
   const tabs = $$('[name="scope"]', form);
   const type = form.elements.type;
-  tabs.forEach((t) => t.addEventListener('change', () => {
-    if (t.value === 'new') type.value = 'new';
-    else if (type.value === 'new') type.value = '';
-  }));
-  type.addEventListener('change', () => {
-    const v = type.value === 'new' ? 'new' : '';
-    tabs.forEach((t) => { t.checked = t.value === v; });
-  });
+  const TYPES = {
+    '': [...type.options].map((o) => [o.value, o.textContent]),
+    new: [['', 'Жилые комплексы и квартиры']],
+    build: [['house', 'Дом'], ['banya', 'Баня']],
+  };
+  const OFF = { '': [], new: ['type'], build: ['district', 'rooms', 'price_from', 'price_to'] };
+  const scope = () => tabs.find((t) => t.checked)?.value || '';
+  const applyScope = () => {
+    const sc = scope();
+    type.innerHTML = TYPES[sc].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    ['type', 'district', 'rooms', 'price_from', 'price_to'].forEach((n) => {
+      const el = form.elements[n];
+      el.disabled = OFF[sc].includes(n);
+      if (el.disabled && el.tagName === 'INPUT') el.value = '';
+      el.closest('.sbox')?.classList.toggle('is-off', el.disabled);
+    });
+  };
+  tabs.forEach((t) => t.addEventListener('change', applyScope));
   $$('[data-money]', form).forEach((input) => {
     input.addEventListener('input', () => {
       const digits = input.value.replace(/\D/g, '').slice(0, 10);
@@ -155,15 +166,22 @@ function initSearch() {
     }
     err.classList.add('hidden');
     form.elements.price_to.removeAttribute('aria-invalid');
-    // Поиск ведёт в каталог с теми же параметрами (каталог читает их из адреса)
+    // Поиск ведёт в выбранный раздел с теми же параметрами (страница читает их из адреса)
+    const sc = scope();
     const t = form.elements.type.value;
-        const q = new URLSearchParams();
-    if (t) q.set('type', t);
+    const q = new URLSearchParams();
+    if (sc === 'build') {
+      if (t === 'banya') q.set('type', 'banya');
+      window.location.assign(`construction.html${q.toString() ? `?${q}` : ''}`);
+      return;
+    }
+    if (sc === '' && t) q.set('type', t);
     if (form.elements.district.value) q.set('district', form.elements.district.value);
     if (form.elements.rooms.value) q.set('rooms', form.elements.rooms.value);
-    if (from) q.set('price_from', from);
+    if (sc === '' && from) q.set('price_from', from);
     if (to) q.set('price_to', to);
-    window.location.assign(`objects.html${q.toString() ? `?${q}` : ''}`);
+    const page = sc === 'new' ? 'newbuildings.html' : 'objects.html';
+    window.location.assign(`${page}${q.toString() ? `?${q}` : ''}`);
   });
 }
 
@@ -303,7 +321,8 @@ function initLeadForms() {
       if (form.elements.website?.value) return; // honeypot
       const data = Object.fromEntries(new FormData(form));
       data.page = location.pathname;
-      // Этап 2: POST /api/leads → админка + MAX. Здесь — только демонстрация состояния.
+      // Этап 2: POST /api/leads → админка. Здесь — только демонстрация состояния.
+      const tt = $('[data-lead-time]', success); if (tt && data.time) tt.textContent = data.time;
       const ti = $('[data-lead-intent]', success); if (ti) ti.textContent = (data.intent || 'Консультация') + (data.object ? ` — ${data.object}` : '');
       form.hidden = true;
       success.classList.remove('hidden');
@@ -646,6 +665,8 @@ function initFab() {
   menu.addEventListener('click', (e) => { if (e.target.closest('.fab-item')) setOpen(false); });
   const cb = $('[data-fab-callback]', menu);
   if (cb && dialog) cb.addEventListener('click', () => openDialog(dialog, toggle));
+  // Кнопки «Перезвоните мне» на страницах (новостройки, строительство) открывают то же окно
+  if (dialog) document.addEventListener('click', (e) => { const b = e.target.closest('[data-open-callback]'); if (b) openDialog(dialog, b); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
   });
@@ -798,6 +819,17 @@ function initArticle() {
 }
 
 // Для страниц каталога (assets/js/catalog.js): карточки рисуются из данных уже после загрузки
+// «Услуги»: переход по якорю (#buy, #sell…) раскрывает нужный блок услуги
+function initHashDetails() {
+  const open = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  };
+  open();
+  window.addEventListener('hashchange', open);
+}
+
 window.PL = { initObjGallery, openDialog };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -825,4 +857,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initCookie();
   initDirSlider();
   initAskToast();
+  initHashDetails();
 });
