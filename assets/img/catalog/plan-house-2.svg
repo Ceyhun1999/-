@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880" font-family="Inter, Arial, sans-serif">
+<rect width="1280" height="880" fill="#f3f4ef"/>
+<rect x="170" y="180" width="440" height="270" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="390.0" y="324.0" text-anchor="middle" font-size="27" fill="#586058">Кухня-гостиная</text>
+<rect x="170" y="450" width="240" height="230" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="290.0" y="574.0" text-anchor="middle" font-size="27" fill="#586058">Прихожая</text>
+<rect x="410" y="450" width="200" height="230" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="510.0" y="574.0" text-anchor="middle" font-size="27" fill="#586058">Санузел</text>
+<rect x="670" y="180" width="220" height="270" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="780.0" y="324.0" text-anchor="middle" font-size="27" fill="#586058">Спальня</text>
+<rect x="890" y="180" width="220" height="270" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="1000.0" y="324.0" text-anchor="middle" font-size="27" fill="#586058">Спальня</text>
+<rect x="670" y="450" width="220" height="230" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="780.0" y="574.0" text-anchor="middle" font-size="27" fill="#586058">Холл</text>
+<rect x="890" y="450" width="220" height="230" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="1000.0" y="574.0" text-anchor="middle" font-size="27" fill="#586058">Санузел</text>
+<text x="390" y="145" text-anchor="middle" font-size="30" font-weight="600" fill="#161a17">1 этаж</text>
+<text x="890" y="145" text-anchor="middle" font-size="30" font-weight="600" fill="#161a17">2 этаж</text>
+</svg>

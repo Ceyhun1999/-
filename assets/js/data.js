@@ -117,8 +117,8 @@
     sokolova: { id: 'sokolova', name: 'Мария Соколова', role: 'Специалист по недвижимости', photo: 'assets/img/team/agent-sokolova.webp', phone: '+7 (9XX) XXX-XX-XX', tel: '+79000000000', url: 'agent.html' },
   };
 
-  // Контакт офиса — для объектов без сопоставленного агента и для ручных разделов (дома, ЖК). PLACEHOLDER: номер не утверждён
-  const office = { name: 'Офис «Полезные люди»', role: 'Йошкар-Ола, адрес уточняется', phone: '+7 (8362) XX-XX-XX', tel: '+78362000000' };
+  // Контакт офиса — для объектов без сопоставленного агента и для ручных разделов (дома, ЖК).
+  const office = { name: 'Офис «Полезные люди»', role: 'Йошкар-Ола, ул. Комсомольская, 120', phone: '+7 917 701-40-46', tel: '+79177014046' };
 
   // Координаты — центры районов (у реальных объектов придут из location/latitude, longitude)
   const GEO = {
@@ -265,16 +265,89 @@
 
   // Строительство: проекты домов и бань под ключ (ответы заказчика на вопросы 4, 11 и блок «Строительство ИЖС», 2026-12-11).
   // Заводятся вручную в админке; готовые дома и бани здесь не продаются. PLACEHOLDER: все проекты, цены и сроки — демонстрационные.
-  // finish: какие варианты отделки есть у проекта (черновая / предчистовая / чистовая) — для будущей страницы проекта.
+  // Поля проекта: подрядчик (developer — название) и гарантия на строительство (warranty — срок); оба поля необязательны, пусто — строки нет, площадь, этажность, материал стен, фундамент, гараж, описание, фото,
+  // схема планировки (plan: [файл, подпись]), условия покупки (conditions — как у ЖК), виды отделки (finish).
+  // finish — от одного до четырёх видов, всегда по порядку работ: rough → prefinal → final → reno («С ремонтом», заказчик, 2026-12-15). У каждого: цена «от», срок в месяцах (months),
+  // works — что добавляется к предыдущему виду, image — картинка комплектации (необязательно). Если вид один, вкладок на странице нет.
+  const W = {
+    walls: ['Окна и входная дверь', 'Кровля с утеплением и водостоком'],
+    pre: ['Выровненные стены и потолки', 'Стяжка пола', 'Разводка электрики, водопровода и отопления'],
+    reno: ['Кухонный гарнитур, холодильник, плита и вытяжка', 'Шкафы в прихожей и спальнях', 'Диван, кровати и обеденная группа', 'Мебель и зеркало в санузле', 'Светильники, шторы и карнизы'],
+    fin: ['Напольные покрытия и плитка в санузле', 'Отделка стен и потолков', 'Межкомнатные двери', 'Сантехника, розетки и светильники'],
+    bath: ['Парная с отделкой из дерева и полками', 'Печь и дымоход', 'Полы со сливом в моечной', 'Электрика и светильники'],
+  };
+  const base = (foundation, walls) => [foundation, walls, ...W.walls];
+  // PLACEHOLDER: подрядчики «Кокшага Дом» и «Заречный сруб», сроки гарантии, цены и составы работ ВЫМЫШЛЕНЫ (указание владельца, 2026-12-15) — до запуска заменить данными заказчика
   const projects = [
-    { id: 'pr-house-96', kind: 'house', name: 'Одноэтажный дом с террасой', area: 96, floors: 1, material: 'Газобетон', foundation: 'Монолитная плита', garage: false, term: '4 месяца', priceFrom: 4900000, finish: ['rough', 'prefinal', 'final'], images: [IMG.houseWhite, U.woodHouseField] },
-    { id: 'pr-house-120', kind: 'house', name: 'Дом в два этажа для семьи', area: 120, floors: 2, material: 'Газобетон', foundation: 'Ленточный', garage: false, term: '5 месяцев', priceFrom: 6300000, finish: ['rough', 'prefinal', 'final'], images: [IMG.forestHouse, U.treeHouse] },
-    { id: 'pr-house-142', kind: 'house', name: 'Кирпичный дом с гаражом', area: 142, floors: 2, material: 'Кирпич', foundation: 'Ленточный', garage: true, term: '7 месяцев', priceFrom: 8700000, finish: ['rough', 'final'], images: [U.brickHouse, IMG.houseLilac] },
-    { id: 'pr-house-84', kind: 'house', name: 'Каркасный дом для дачи', area: 84, floors: 1, material: 'Каркас', foundation: 'Свайно-винтовой', garage: false, term: '3 месяца', priceFrom: 3600000, finish: ['rough', 'prefinal'], images: [IMG.houseWood, U.cabin] },
-    { id: 'pr-banya-24', kind: 'banya', name: 'Баня с комнатой отдыха', area: 24, floors: 1, material: 'Брус', foundation: 'Свайно-винтовой', garage: false, term: '1,5 месяца', priceFrom: 1250000, finish: ['rough', 'final'], images: [im('assets/img/photos/cat-banya-640.webp', 'assets/img/photos/cat-banya.webp', 'Парная бани, отделанная деревом')] },
-    { id: 'pr-banya-36', kind: 'banya', name: 'Баня с террасой', area: 36, floors: 1, material: 'Оцилиндрованное бревно', foundation: 'Ленточный', garage: false, term: '2 месяца', priceFrom: 1950000, finish: ['rough', 'final'], images: [] },
-    { id: 'pr-banya-16', kind: 'banya', name: 'Компактная баня для дачи', area: 16, floors: 1, material: 'Каркас', foundation: 'Свайно-винтовой', garage: false, term: '1 месяц', priceFrom: 780000, finish: ['rough', 'final'], images: [] },
+    { id: 'pr-house-96', kind: 'house', name: 'Одноэтажный дом с террасой', developer: '«Кокшага Дом»', warranty: '5 лет', area: 96, floors: 1, material: 'Газобетон', foundation: 'Монолитная плита', garage: false,
+      text: 'Дом без лестниц: кухня-гостиная с выходом на террасу, две спальни и отдельная котельная.', plan: ['plan-house-1-terrace', 'Планировка: один этаж и терраса'],
+      conditions: { base: true, family: true, it: true, military: true, tranche: false, installment: true, tradein: true },
+      finish: [
+        { type: 'rough', price: 4900000, months: 4, works: base('Фундамент: монолитная плита', 'Стены из газобетона') },
+        { type: 'prefinal', price: 5900000, months: 5, works: W.pre },
+        { type: 'final', price: 7100000, months: 7, works: W.fin },
+        { type: 'reno', price: 8300000, months: 8, works: W.reno, image: { ...U.kitchenLiving, alt: 'Пример кухни-гостиной с ремонтом' } },
+      ], images: [IMG.houseWhite, U.woodHouseField] },
+    { id: 'pr-house-120', kind: 'house', name: 'Дом в два этажа для семьи', developer: '«Кокшага Дом»', warranty: '5 лет', area: 120, floors: 2, material: 'Газобетон', foundation: 'Ленточный', garage: false,
+      text: 'Общие комнаты на первом этаже, спальни на втором. Санузел есть на каждом этаже.', plan: ['plan-house-2', 'Планировка: первый и второй этаж'],
+      conditions: { base: true, family: true, it: true, military: true, tranche: false, installment: true, tradein: true },
+      finish: [
+        { type: 'rough', price: 6300000, months: 5, works: base('Ленточный фундамент', 'Стены из газобетона и перекрытия') },
+        { type: 'prefinal', price: 7500000, months: 7, works: W.pre },
+        { type: 'final', price: 9000000, months: 9, works: W.fin },
+        { type: 'reno', price: 10600000, months: 10, works: W.reno, image: { ...U.livingModern, alt: 'Пример гостиной с ремонтом' } },
+      ], images: [IMG.forestHouse, U.treeHouse] },
+    { id: 'pr-house-142', kind: 'house', name: 'Кирпичный дом с гаражом', developer: '«Кокшага Дом»', warranty: '7 лет', area: 142, floors: 2, material: 'Кирпич', foundation: 'Ленточный', garage: true,
+      text: 'Кирпичный дом с гаражом на первом этаже. Спальни — на втором.', plan: ['plan-house-2-garage', 'Планировка: первый этаж с гаражом и второй этаж'],
+      conditions: { base: true, family: true, it: false, military: true, tranche: false, installment: false, tradein: true },
+      finish: [
+        { type: 'rough', price: 8700000, months: 7, works: base('Ленточный фундамент', 'Кирпичные стены и перекрытия') },
+        { type: 'final', price: 12400000, months: 11, works: [...W.pre, ...W.fin] },
+        { type: 'reno', price: 14500000, months: 12, works: W.reno, image: { ...U.fireplace, alt: 'Пример гостиной с ремонтом' } },
+      ], images: [U.brickHouse, IMG.houseLilac] },
+    { id: 'pr-house-84', kind: 'house', name: 'Каркасный дом для дачи', developer: '«Кокшага Дом»', warranty: '3 года', area: 84, floors: 1, material: 'Каркас', foundation: 'Свайно-винтовой', garage: false,
+      text: 'Компактный одноэтажный дом, который строится быстрее каменного.', plan: ['plan-house-1', 'Планировка: один этаж'],
+      conditions: { base: true, family: true, it: false, military: false, tranche: false, installment: true, tradein: false },
+      finish: [
+        { type: 'rough', price: 3600000, months: 3, works: base('Свайно-винтовой фундамент', 'Каркасные стены с утеплением') },
+        { type: 'prefinal', price: 4300000, months: 4, works: W.pre },
+      ], images: [IMG.houseWood, U.cabin] },
+    { id: 'pr-house-108', kind: 'house', name: 'Одноэтажный дом с верандой', developer: '«Кокшага Дом»', warranty: '5 лет', area: 108, floors: 1, material: 'Брус', foundation: 'Ленточный', garage: false,
+      text: 'Дом из бруса с верандой и выходом в сад. Все комнаты на одном этаже.', plan: ['plan-house-1-terrace', 'Планировка: один этаж и веранда'],
+      conditions: { base: true, family: true, it: false, military: true, tranche: false, installment: true, tradein: true },
+      finish: [
+        { type: 'rough', price: 5400000, months: 4, works: base('Ленточный фундамент', 'Стены из бруса') },
+        { type: 'final', price: 7900000, months: 7, works: [...W.pre, ...W.fin] },
+      ], images: [U.smallHouse, U.lounge] },
+    { id: 'pr-house-168', kind: 'house', name: 'Большой дом с гаражом', developer: '«Кокшага Дом»', warranty: '7 лет', area: 168, floors: 2, material: 'Кирпич', foundation: 'Монолитная плита', garage: true,
+      text: 'Просторный дом для большой семьи: гараж и общие комнаты внизу, спальни наверху.', plan: ['plan-house-2-garage', 'Планировка: первый этаж с гаражом и второй этаж'],
+      conditions: { base: true, family: true, it: true, military: true, tranche: false, installment: false, tradein: true },
+      finish: [
+        { type: 'rough', price: 10200000, months: 8, works: base('Фундамент: монолитная плита', 'Кирпичные стены и перекрытия') },
+        { type: 'prefinal', price: 12300000, months: 10, works: W.pre },
+        { type: 'final', price: 14800000, months: 12, works: W.fin },
+      ], images: [U.brickGarage, U.livingGallery] },
+    { id: 'pr-banya-24', kind: 'banya', name: 'Баня с комнатой отдыха', developer: '«Заречный сруб»', warranty: '2 года', area: 24, floors: 1, material: 'Брус', foundation: 'Свайно-винтовой', garage: false,
+      text: 'Комната отдыха, моечная и парная — раздельно.', plan: ['plan-banya', 'Планировка: комната отдыха, моечная и парная'],
+      conditions: { base: false, family: false, it: false, military: false, tranche: false, installment: true, tradein: false },
+      finish: [
+        { type: 'rough', price: 1250000, months: 1.5, works: base('Свайно-винтовой фундамент', 'Стены из бруса') },
+        { type: 'final', price: 1750000, months: 2.5, works: W.bath, image: im('assets/img/photos/cat-banya-640.webp', 'assets/img/photos/cat-banya.webp', 'Пример чистовой отделки парной') },
+      ], images: [im('assets/img/photos/cat-banya-640.webp', 'assets/img/photos/cat-banya.webp', 'Парная бани, отделанная деревом')] },
+    { id: 'pr-banya-36', kind: 'banya', name: 'Баня с террасой', developer: '«Заречный сруб»', warranty: '3 года', area: 36, floors: 1, material: 'Оцилиндрованное бревно', foundation: 'Ленточный', garage: false,
+      text: 'Баня с открытой террасой у комнаты отдыха.', plan: ['plan-banya-terrace', 'Планировка: три помещения и терраса'],
+      conditions: { base: false, family: false, it: false, military: false, tranche: false, installment: true, tradein: false },
+      finish: [
+        { type: 'rough', price: 1950000, months: 2, works: base('Ленточный фундамент', 'Стены из оцилиндрованного бревна') },
+        { type: 'final', price: 2650000, months: 3, works: W.bath, image: { ...U.saunaWindow, alt: 'Пример чистовой отделки парной' } },
+      ], images: [U.saunaLake, U.saunaWindow] },
+    { id: 'pr-banya-16', kind: 'banya', name: 'Компактная баня для дачи', developer: '«Заречный сруб»', warranty: '1 год', area: 16, floors: 1, material: 'Каркас', foundation: 'Свайно-винтовой', garage: false,
+      text: 'Небольшая баня для дачного участка. Строится сразу с чистовой отделкой.', plan: ['plan-banya', 'Планировка: комната отдыха, моечная и парная'],
+      conditions: { base: false, family: false, it: false, military: false, tranche: false, installment: true, tradein: false },
+      finish: [{ type: 'final', price: 780000, months: 1, works: [...base('Свайно-винтовой фундамент', 'Каркасные стены с утеплением'), ...W.bath] }], images: [U.saunaHeater] },
   ];
+  // Цена «от» и минимальный срок — по самой простой отделке проекта
+  projects.forEach((p) => { p.priceFrom = Math.min(...p.finish.map((f) => f.price)); p.monthsFrom = Math.min(...p.finish.map((f) => f.months).filter(Boolean)); });
   objects.forEach((o) => { if (EXTRA[o.id]) o.images = o.images.concat(EXTRA[o.id]); });
 
   objects.forEach((o) => { if (!o.geo && GEO[o.district]) o.geo = GEO[o.district]; });

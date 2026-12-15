@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880" font-family="Inter, Arial, sans-serif">
+<rect width="1280" height="880" fill="#f3f4ef"/>
+<rect x="260" y="200" width="380" height="440" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="450.0" y="429.0" text-anchor="middle" font-size="27" fill="#586058">Комната отдыха</text>
+<rect x="640" y="200" width="380" height="200" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="830.0" y="309.0" text-anchor="middle" font-size="27" fill="#586058">Моечная</text>
+<rect x="640" y="400" width="380" height="240" fill="#fff" stroke="#161a17" stroke-width="10"/>
+<text x="830.0" y="529.0" text-anchor="middle" font-size="27" fill="#586058">Парная</text>
+</svg>

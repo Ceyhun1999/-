@@ -348,7 +348,7 @@ function initLeadForms() {
 /* ---------- CTA с темой обращения → форма консультации ---------- */
 function initIntents() {
   const modal = $('[data-lead-modal]');
-  const titles = { 'Покупка': 'Подберём недвижимость', 'Продажа': 'Поможем продать', 'Консультация': 'Бесплатная консультация' };
+  const titles = { 'Покупка': 'Подберём недвижимость', 'Продажа': 'Поможем продать', 'Консультация': 'Бесплатная консультация', 'Обмен': 'Поможем с обменом' };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-intent]');
     if (!a || !modal) return;
@@ -361,9 +361,11 @@ function initIntents() {
     // Объект или квартира, о которой заявка (страницы каталога): уходит скрытым полем object
     let obj = $('input[name="object"]', form);
     if (!obj) { obj = document.createElement('input'); obj.type = 'hidden'; obj.name = 'object'; form.prepend(obj); }
-    obj.value = a.dataset.intentObject || '';
+    // Тем «Обмен», «Ипотека», «Страхование» и т. п. нет в переключателе окна: отмечаем «Консультация», а тему пишем в object
     const radio = $(`input[name="intent"][value="${intent}"]`, form);
-    if (radio) radio.checked = true;
+    const about = a.dataset.intentObject || '';
+    obj.value = radio ? about : [intent, about].filter(Boolean).join(': ');
+    (radio || $('input[name="intent"][value="Консультация"]', form)).checked = true;
     const title = $('[data-lead-title]', modal);
     if (title) title.textContent = a.dataset.intentTitle || titles[intent] || 'Оставьте заявку';
     openDialog(modal, a);
@@ -481,8 +483,6 @@ function initObjGallery(root = document) {
       const dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 30) show((cur + (dx < 0 ? 1 : n - 1)) % n);
     });
-    // Клик по фото открывает объект, как клик по карточке
-    media.addEventListener('click', () => media.closest('.obj-card')?.querySelector('.obj-link')?.click());
   });
 }
 

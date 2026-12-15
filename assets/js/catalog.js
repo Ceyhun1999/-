@@ -58,13 +58,12 @@
   /* ВРЕМЕННО (до уточнения у клиента): внутренние страницы домов, участков, бань и ЖК скрыты.
      Карточки этих типов открывают форму заявки «Узнать подробнее» вместо перехода; разметка страницы ЖК
      сохранена в complex.html внутри <template>, логика — в initComplex. Чтобы вернуть страницу — поставить true. */
-  const DETAIL = { flat: true, room: true, new: true, house: false, land: false, banya: false, commercial: false, garage: false, zhk: true, project: false };
+  const DETAIL = { flat: true, room: true, new: true, house: false, land: false, banya: false, commercial: false, garage: false, zhk: true, project: true };
   const objUrl = (o) => `object.html?id=${encodeURIComponent(o.id)}`;
   const objRef = (o) => `${fullTitle(o)}, ${rub(o.price)} (${o.id})`;
-  // Ссылка-заголовок карточки: на страницу объекта или, если страница пока скрыта, — на форму заявки
-  const cardLink = (o, text) => (DETAIL[o.type]
-    ? `<a href="${objUrl(o)}" class="obj-link focus-visible:outline-none">${esc(text)}</a>`
-    : `<a href="#consultation" class="obj-link focus-visible:outline-none" data-intent="Покупка" data-intent-title="Узнать подробнее об объекте" data-intent-object="${esc(objRef(o))}">${esc(text)}</a>`);
+  // Карточка целиком — ссылка: на страницу объекта или, если страница пока скрыта, — на форму заявки
+  const leadAttrs = (intent, title, ref) => `href="#consultation" data-intent="${intent}" data-intent-title="${title}" data-intent-object="${esc(ref)}"`;
+  const cardAttrs = (o) => (DETAIL[o.type] ? `href="${objUrl(o)}"` : leadAttrs('Покупка', 'Узнать подробнее об объекте', objRef(o)));
   const agentOf = (o) => (o.agent && D.agents[o.agent]) || null;
 
   const ICON = {
@@ -113,18 +112,17 @@
           ${ICON.photo}<span>Фото пока нет</span>
           <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">${badge}</span>
         </div>`;
-    const tag = opts.tag || 'article';
-    return `<${tag} class="obj-card group relative flex flex-col overflow-hidden rounded-tile bg-white">
+    return `<a ${cardAttrs(o)} class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
       ${media}
       <div class="obj-body flex flex-1 flex-col p-4 pb-5">
         <p class="price text-[21px] font-bold tracking-[-0.01em]">${rub(o.price)}</p>
-        <h3 class="mt-1 text-[15px] font-medium leading-snug">${cardLink(o, titleOf(o))}</h3>
+        <h3 class="mt-1 text-[15px] font-medium leading-snug">${esc(titleOf(o))}</h3>
         <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">${paramsOf(o).map((x) => `<span>${esc(x)}</span>`).join('')}</p>
         <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><span class="obj-pin">${ICON.pin}</span><span>${esc(addressOf(o))}</span></p>
         ${opts.excerpt && o.text ? `<p class="obj-excerpt">${esc(o.text.split('\n')[0])}</p>` : ''}
         ${DETAIL[o.type] ? '' : `<p class="obj-zhk-go">${ICON.phone}Узнать подробнее</p>`}
       </div>
-    </${tag}>`;
+    </a>`;
   }
 
   /* ---------- Поля ввода: деньги и числа ---------- */
@@ -276,7 +274,8 @@
       <span class="od-agent-photo od-agent-photo--office" aria-hidden="true"><img src="assets/img/brand/favicon.png" alt="" width="32" height="32"></span>
       <div class="min-w-0"><p class="od-agent-name">${esc(D.office.name)}</p><p class="od-agent-role">${esc(note)}</p></div>
     </div>
-    <a class="od-phone" href="tel:${D.office.tel}">${ICON.phone}${esc(D.office.phone)}</a>`;
+    <a class="od-phone" href="tel:${D.office.tel}">${ICON.phone}${esc(D.office.phone)}</a>
+    <a class="od-phone od-max" href="#" data-stub="Связь в MAX" data-stub-text="Написать или позвонить в MAX можно будет по номеру телефона офиса."><span class="ic-max" aria-hidden="true"></span>Написать в MAX</a>`;
 
   /* =================================================================
      1. «Наши объекты» — всё, что приходит из CRM BISHOP: комнаты, квартиры (вторичка и новостройки
@@ -291,7 +290,7 @@
     const roomsTxt = rooms.length ? rooms.map((r) => (r === 0 ? 'студии' : r)).join(', ').replace(/, (\d)$/, ', $1') + (rooms.some((r) => r > 0) ? '-комн.' : '') : '';
     const areas = apts.map((a) => a.area);
     const freeN = apts.filter((a) => a.status === 'free').length;
-    return `<article class="obj-card obj-card--zhk group relative flex flex-col overflow-hidden rounded-tile bg-white">
+    return `<a ${DETAIL.zhk ? `href="complex.html?id=${encodeURIComponent(c.id)}"` : leadAttrs('Покупка', 'Узнать о квартирах в ЖК', c.name)} class="obj-card obj-card--zhk obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
       <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
         ${imgs.map((im, i) => (i === 0
           ? `<img src="${im.s}" srcset="${im.s} 640w, ${im.l} 1280w" sizes="(min-width:1280px) 300px, (min-width:768px) 45vw, 90vw" alt="${esc(im.alt)}" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">`
@@ -301,15 +300,13 @@
       </div>
       <div class="obj-body flex flex-1 flex-col p-4 pb-5">
         <p class="price text-[21px] font-bold tracking-[-0.01em]">${apts.length ? `от ${rub(Math.min(...apts.map((a) => a.price)))}` : 'Свободных квартир нет'}</p>
-        <h3 class="mt-1 text-[15px] font-medium leading-snug">${DETAIL.zhk
-          ? `<a href="complex.html?id=${encodeURIComponent(c.id)}" class="obj-link focus-visible:outline-none">${esc(c.name)}</a>`
-          : `<a href="#consultation" class="obj-link focus-visible:outline-none" data-intent="Покупка" data-intent-title="Узнать о квартирах в ЖК" data-intent-object="${esc(c.name)}">${esc(c.name)}</a>`}</h3>
+        <h3 class="mt-1 text-[15px] font-medium leading-snug">${esc(c.name)}</h3>
         <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">${[roomsTxt, areas.length ? `${String(Math.min(...areas)).replace('.', ',')}–${m2(Math.max(...areas))}` : '', `${freeN} ${plural(freeN, ['свободная', 'свободные', 'свободных'])}`].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</p>
         <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><span class="obj-pin">${ICON.pin}</span><span>Йошкар-Ола, ${esc(c.address)}</span></p>
         ${opts.excerpt ? `<p class="obj-excerpt">${esc(c.text.split('\n')[0])}</p>` : ''}
         <p class="obj-zhk-go">${DETAIL.zhk ? `${ZHK_ICON}Квартиры и схема дома` : `${ICON.phone}Узнать о свободных квартирах`}</p>
       </div>
-    </article>`;
+    </a>`;
   }
 
   function initCatalog() {
@@ -706,9 +703,6 @@
     if (q.get('rooms') !== null && q.get('rooms') !== '') form.elements.rooms.value = String(Math.min(3, digits(q.get('rooms'))));
     if (digits(q.get('price_to'))) form.elements.price_to.value = num(digits(q.get('price_to')));
 
-    const zhkLink = (c, text, cls) => (DETAIL.zhk
-      ? `<a href="complex.html?id=${encodeURIComponent(c.id)}" class="${cls}">${text}</a>`
-      : `<a href="#consultation" class="${cls}" data-intent="Покупка" data-intent-title="Узнать о квартирах в ЖК" data-intent-object="${esc(c.name)}">${text}</a>`);
     const card = (c, f) => {
       const apts = onSale(c);
       const groups = [0, 1, 2, 3].map((r) => {
@@ -720,20 +714,20 @@
       const [a, b, d] = c.images;
       const meta = [c.developer && `Застройщик: ${esc(c.developer)}`, c.deadline && `Срок сдачи: ${esc(c.deadline)}`, c.houses.length > 1 ? `${c.houses.length} ${plural(c.houses.length, ['дом', 'дома', 'домов'])}` : '',
         [...new Set(c.houses.map((h) => h.deadline).filter(Boolean))].join(', ')].filter(Boolean).join(', ');
-      return `<li class="nb-card">
+      return `<li><a class="nb-card" ${DETAIL.zhk ? `href="complex.html?id=${encodeURIComponent(c.id)}"` : leadAttrs('Покупка', 'Узнать о квартирах в ЖК', c.name)}>
         <div class="nb-card-media">
           <img class="nb-card-main" src="${a.s}" srcset="${a.s} 640w, ${a.l} 1280w" sizes="(min-width:1024px) 520px, 100vw" alt="${esc(a.alt)}" width="1280" height="853" loading="lazy" decoding="async">
           ${b ? `<img class="nb-card-side" src="${b.s}" alt="" width="640" height="427" loading="lazy" decoding="async">` : ''}
           ${d ? `<img class="nb-card-side" src="${d.s}" alt="" width="640" height="427" loading="lazy" decoding="async">` : ''}
         </div>
         <div class="nb-card-body">
-          <h3 class="nb-card-title">${zhkLink(c, esc(c.name), 'nb-card-link')}</h3>
+          <h3 class="nb-card-title">${esc(c.name)}</h3>
           <p class="nb-card-addr">${ICON.pin}<span>Йошкар-Ола, ${esc(c.address)}</span></p>
           ${meta ? `<p class="nb-card-meta">${meta}</p>` : ''}
           ${groups ? `<table class="nb-table"><caption class="sr-only">Цены по количеству комнат</caption><tbody>${groups}</tbody></table>` : '<p class="nb-card-meta">Свободных квартир сейчас нет — узнайте о старте продаж в офисе.</p>'}
           <p class="nb-card-go" aria-hidden="true">${DETAIL.zhk ? 'Дома и планировки' : 'Узнать о квартирах'}${ICON.arrow}</p>
         </div>
-      </li>`;
+      </a></li>`;
     };
     const render = () => {
       const f = { district: dSel.value, rooms: form.elements.rooms.value, pt: digits(form.elements.price_to.value) };
@@ -773,9 +767,9 @@
     ['installment', 'Рассрочка', 'installment', CI('<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>')],
     ['tradein', 'Трейд-ин', 'trade-in', CI('<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>')],
   ];
-  const condCardsHTML = (cond = {}) => CONDITIONS.map(([k, name, anchor, icon]) => (cond[k]
-    ? `<li><a class="cond-card is-on" href="services.html#${anchor}"><span class="cond-ic">${icon}</span><span class="cond-text"><b>${name}</b><span>Есть в этом комплексе</span></span>${ICON.arrow}</a></li>`
-    : `<li><div class="cond-card is-off"><span class="cond-ic">${icon}</span><span class="cond-text"><b><s>${name}</s></b><span>Нет в этом комплексе</span></span></div></li>`)).join('');
+  const condCardsHTML = (cond = {}, yes = 'Есть в этом комплексе', no = 'Нет в этом комплексе') => CONDITIONS.map(([k, name, anchor, icon]) => (cond[k]
+    ? `<li><a class="cond-card is-on" href="services.html#${anchor}"><span class="cond-ic">${icon}</span><span class="cond-text"><b>${name}</b><span>${yes}</span></span>${ICON.arrow}</a></li>`
+    : `<li><div class="cond-card is-off"><span class="cond-ic">${icon}</span><span class="cond-text"><b><s>${name}</s></b><span>${no}</span></span></div></li>`)).join('');
   // Категории инфраструктуры: [название, метка Яндекс Карт, иконка, подпись кнопки фильтра над картой]
   const POI = {
     school: ['Школа', 'islands#darkGreenEducationIcon', CI('<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'), 'Школы'],
@@ -923,6 +917,114 @@
 
   // «Строительство» (construction.html): проекты домов и бань из админки. Вкладки «Дома / Бани» (?type=banya).
   // Страница проекта — следующий этап (DETAIL.project), пока карточка открывает заявку по проекту.
+  // Сроки строительства: «4 месяца», «от 4 месяцев» (дробные — «1,5 месяца»)
+  const monthsText = (n) => `${String(n).replace('.', ',')} ${n % 1 ? 'месяца' : plural(n, ['месяц', 'месяца', 'месяцев'])}`;
+  const monthsFrom = (n) => `от ${String(n).replace('.', ',')} ${n % 1 || (n % 10 === 1 && n % 100 !== 11) ? 'месяца' : 'месяцев'}`;
+  const projectCardHTML = (p) => {
+    const ref = `${p.name}, ${p.area} м², от ${rub(p.priceFrom)}`;
+    const attrs = DETAIL.project ? `href="project.html?id=${encodeURIComponent(p.id)}"` : leadAttrs('Консультация', 'Узнать о проекте', ref);
+    const im = p.images[0];
+    const media = im
+      ? `<div class="obj-media relative aspect-[4/3] overflow-hidden bg-line"><img src="${im.s}" srcset="${im.s} 640w, ${im.l} 1280w" sizes="(min-width:1280px) 300px, (min-width:768px) 45vw, 90vw" alt="${esc(im.alt)}" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427"></div>`
+      : `<div class="obj-media obj-media--empty relative aspect-[4/3] overflow-hidden">${ICON.photo}<span>Фото проекта появится позже</span></div>`;
+    const params = [m2(p.area), `${p.floors} ${plural(p.floors, ['этаж', 'этажа', 'этажей'])}`, p.material.toLowerCase(), p.garage ? 'с гаражом' : ''].filter(Boolean);
+    return `<a ${attrs} class="obj-card cn-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
+      ${media}
+      <div class="obj-body flex flex-1 flex-col p-4 pb-5">
+        <p class="price text-[21px] font-bold tracking-[-0.01em]">от ${rub(p.priceFrom)}</p>
+        <h3 class="mt-1 text-[15px] font-medium leading-snug">${esc(p.name)}</h3>
+        <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">${params.map((x) => `<span>${esc(x)}</span>`).join('')}</p>
+        <p class="cn-term">${ICON.check}Строительство ${monthsFrom(p.monthsFrom)}</p>
+        ${DETAIL.project ? '' : `<p class="obj-zhk-go">${ICON.phone}Узнать о проекте</p>`}
+      </div>
+    </a>`;
+  };
+
+  /* =================================================================
+     6. Страница проекта дома или бани (project.html; заказчик, «Строительство ИЖС» 11.12 и ответ 8 от 15.12.2026).
+        Порядок: фото с планировкой и сводка → виды отделки → условия покупки → другие проекты.
+        Видов отделки от одного до четырёх: показываем только те, что есть; один — без вкладок.
+     ================================================================= */
+  // name — вкладка, title — заголовок, acc — «цена за …», gen — «строится сразу с …»
+  const FIN = {
+    rough: { name: 'Черновая', title: 'Черновая отделка', acc: 'черновую отделку', gen: 'черновой отделкой' },
+    prefinal: { name: 'Предчистовая', title: 'Предчистовая отделка', acc: 'предчистовую отделку', gen: 'предчистовой отделкой' },
+    final: { name: 'Чистовая', title: 'Чистовая отделка', acc: 'чистовую отделку', gen: 'чистовой отделкой' },
+    reno: { name: 'С ремонтом', title: 'Дом с ремонтом', acc: 'дом с ремонтом', gen: 'ремонтом' },
+  };
+  function initProject() {
+    const root = $('[data-pr-root]');
+    if (!root) return;
+    const id = new URLSearchParams(location.search).get('id') || D.projects[0].id;
+    const p = D.projects.find((x) => x.id === id);
+    if (!p) { root.hidden = true; $('[data-pr-missing]').hidden = false; document.title = 'Проект не найден | «Полезные люди»'; return; }
+    const banya = p.kind === 'banya';
+    const fins = Object.keys(FIN).map((k) => p.finish.find((f) => f.type === k)).filter(Boolean); // всегда по порядку работ
+    const cheapest = fins.find((f) => f.price === p.priceFrom);
+    const ref = `${p.name}, ${m2(p.area)}`;
+    setMeta(`${p.name}, ${m2(p.area)} — проект`, `${p.name}: ${m2(p.area)}, ${p.material.toLowerCase()}, строительство ${monthsFrom(p.monthsFrom)}, цена от ${rub(p.priceFrom)}. Виды отделки и условия покупки.`);
+    setSource(`Проект «${p.name}»`);
+    setNav('construction.html');
+    crumbsTail($('[data-pr-crumbs]'), [[banya ? 'Бани' : 'Дома', `construction.html${banya ? '?type=banya' : ''}`], [p.name]]);
+
+    // Фото: планировка — последний кадр галереи
+    const images = [...p.images];
+    if (p.plan) { const src = `assets/img/catalog/${p.plan[0]}.svg`; images.push({ s: src, l: src, alt: p.plan[1] }); }
+    $('[data-pr-gallery]').innerHTML = galleryHTML(images, `Фото и планировка: ${p.name}`, '', { captions: true });
+    bindGallery(root, images);
+    $('[data-pr-title]').textContent = p.name;
+    if (p.developer) $('[data-pr-dev]').textContent = `Подрядчик: ${p.developer}`; else $('[data-pr-dev]').remove();
+    $('[data-pr-text]').textContent = p.text || '';
+    $('[data-pr-price]').innerHTML = `<p class="od-price price">от ${rub(p.priceFrom)}</p><p class="od-per">Цена за ${FIN[cheapest.type].acc}, без стоимости земли</p>`;
+    const facts = [
+      ['area', banya ? 'Площадь бани' : 'Площадь дома', m2(p.area)],
+      ['floor', 'Этажность', `${p.floors} ${plural(p.floors, ['этаж', 'этажа', 'этажей'])}`],
+      ['wall', 'Материал стен', p.material],
+      ['building', 'Фундамент', p.foundation],
+      ['calendar', 'Срок строительства', monthsFrom(p.monthsFrom)],
+      ['check', 'Гарантия на строительство', p.warranty],
+      !banya && ['parking', 'Гараж', p.garage ? 'Есть' : 'Нет'],
+    ].filter((x) => x && x[2]);
+    $('[data-pr-facts]').innerHTML = facts.map(([ic, k, v]) => `<li><span class="od-spec-ic">${ICON[ic]}</span><span><span class="od-spec-k">${esc(k)}</span><b>${esc(v)}</b></span></li>`).join('');
+    $('[data-pr-actions]').innerHTML = `<a href="#consultation" class="btn btn-primary" data-intent="Консультация" data-intent-title="Обсудим строительство" data-intent-object="${esc(ref)}">Обсудить проект</a><a href="#pr-finish" class="btn btn-outline">${fins.length > 1 ? 'Сравнить отделки' : 'Что входит в цену'}</a>`;
+    $('[data-pr-contact]').innerHTML = `${officeCardHTML('Строительство ведёт офис агентства')}<button type="button" class="link cx-callback" aria-haspopup="dialog" aria-controls="callback" data-open-callback>Перезвоните мне в удобное время</button>`;
+
+    // Виды отделки: у каждого своя цена и срок; в списке — что добавляется к предыдущему
+    const tabs = $('[data-pr-fin-tabs]'); const panel = $('[data-pr-fin]');
+    let cur = 0;
+    const renderFin = () => {
+      const f = fins[cur]; const prev = fins[cur - 1]; const n = FIN[f.type];
+      panel.innerHTML = `<div class="fin-sum">
+          <h3 class="fin-name">${n.title}</h3>
+          <p class="fin-price price">от ${rub(f.price)}</p>
+          ${f.months ? `<p class="fin-term">${ICON.calendar}Строительство: ${monthsText(f.months)}</p>` : ''}
+          <a href="#consultation" class="btn btn-primary" data-intent="Консультация" data-intent-title="Рассчитаем стоимость строительства" data-intent-object="${esc(`${ref}, ${n.title.toLowerCase()}, от ${rub(f.price)}`)}">Рассчитать стоимость</a>
+        </div>
+        <div class="fin-works">
+          <p class="fin-works-t">${prev ? `Всё, что входит в ${FIN[prev.type].acc}, и дополнительно:` : 'Что входит:'}</p>
+          <ul class="od-list">${f.works.map((w) => `<li>${ICON.check}${esc(w)}</li>`).join('')}</ul>
+        </div>
+        ${f.image ? `<figure class="fin-img"><img src="${f.image.s}" srcset="${f.image.s} 640w, ${f.image.l} 1280w" sizes="(min-width:1024px) 360px, 100vw" alt="" width="640" height="427" loading="lazy" decoding="async"><figcaption>${esc(f.image.alt)}</figcaption></figure>` : ''}`;
+      panel.classList.toggle('has-img', Boolean(f.image));
+      $$('[data-fin]', tabs).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.fin) === cur)));
+    };
+    if (fins.length > 1) {
+      tabs.style.setProperty('--n', fins.length);
+      tabs.innerHTML = fins.map((f, i) => `<button type="button" class="fin-tab" data-fin="${i}" aria-pressed="${i === 0}"><b>${FIN[f.type].name}</b><span>от ${rub(f.price)}</span></button>`).join('');
+      tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-fin]'); if (b) { cur = Number(b.dataset.fin); renderFin(); } });
+    } else {
+      tabs.remove();
+      $('[data-pr-fin-title]').textContent = 'Что входит в цену';
+      $('[data-pr-fin-sub]').textContent = `Проект строится сразу с ${FIN[fins[0].type].gen}.`;
+    }
+    renderFin();
+
+    $('[data-pr-cond]').innerHTML = condCardsHTML(p.conditions, 'Есть для этого проекта', 'Нет для этого проекта');
+    const other = D.projects.filter((x) => x.kind === p.kind && x.id !== p.id).slice(0, 3);
+    $('[data-pr-other-title]').textContent = banya ? 'Другие проекты бань' : 'Другие проекты домов';
+    if (other.length) $('[data-pr-other]').innerHTML = other.map((x) => `<li>${projectCardHTML(x)}</li>`).join(''); else $('[data-pr-other-sec]').remove();
+  }
+
   function initConstruction() {
     const list = $('[data-cn-list]');
     if (!list) return;
@@ -932,34 +1034,13 @@
       banya: { tab: 'Бани', one: 'Баня', title: 'Строительство бань', meta: 'Проекты бань под строительство в Йошкар-Оле и пригороде' } };
     let kind = new URLSearchParams(location.search).get('type') === 'banya' ? 'banya' : 'house';
 
-    const card = (p) => {
-      const ref = `${p.name}, ${p.area} м², от ${rub(p.priceFrom)}`;
-      const link = DETAIL.project
-        ? `<a href="project.html?id=${encodeURIComponent(p.id)}" class="obj-link focus-visible:outline-none">${esc(p.name)}</a>`
-        : `<a href="#consultation" class="obj-link focus-visible:outline-none" data-intent="Консультация" data-intent-title="Узнать о проекте" data-intent-object="${esc(ref)}">${esc(p.name)}</a>`;
-      const im = p.images[0];
-      const media = im
-        ? `<div class="obj-media relative aspect-[4/3] overflow-hidden bg-line"><img src="${im.s}" srcset="${im.s} 640w, ${im.l} 1280w" sizes="(min-width:1280px) 300px, (min-width:768px) 45vw, 90vw" alt="${esc(im.alt)}" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427"></div>`
-        : `<div class="obj-media obj-media--empty relative aspect-[4/3] overflow-hidden">${ICON.photo}<span>Фото проекта появится позже</span></div>`;
-      const params = [m2(p.area), `${p.floors} ${plural(p.floors, ['этаж', 'этажа', 'этажей'])}`, p.material.toLowerCase(), p.garage ? 'с гаражом' : ''].filter(Boolean);
-      return `<article class="obj-card cn-card group relative flex flex-col overflow-hidden rounded-tile bg-white">
-        ${media}
-        <div class="obj-body flex flex-1 flex-col p-4 pb-5">
-          <p class="price text-[21px] font-bold tracking-[-0.01em]">от ${rub(p.priceFrom)}</p>
-          <h3 class="mt-1 text-[15px] font-medium leading-snug">${link}</h3>
-          <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">${params.map((x) => `<span>${esc(x)}</span>`).join('')}</p>
-          <p class="cn-term">${ICON.check}Строительство за ${esc(p.term)}</p>
-          ${DETAIL.project ? '' : `<p class="obj-zhk-go">${ICON.phone}Узнать о проекте</p>`}
-        </div>
-      </article>`;
-    };
     const render = (focus) => {
       tabs.innerHTML = Object.entries(KIND).map(([k, v]) => {
         const n = P.filter((p) => p.kind === k).length;
         return `<button type="button" class="cat-type" data-kind="${k}" aria-pressed="${k === kind}">${v.tab}<span class="cat-type-n">${n}</span></button>`;
       }).join('');
       const res = P.filter((p) => p.kind === kind);
-      list.innerHTML = res.map((p) => `<li>${card(p)}</li>`).join('');
+      list.innerHTML = res.map((p) => `<li>${projectCardHTML(p)}</li>`).join('');
       $('[data-cn-count]').textContent = `${res.length} ${plural(res.length, ['проект', 'проекта', 'проектов'])}`;
       $('[data-cn-title]').textContent = KIND[kind].title;
       setMeta(KIND[kind].title, KIND[kind].meta);
@@ -1024,5 +1105,6 @@
     initComplex();
     initHouses();
     initConstruction();
+    initProject();
   });
 })();
