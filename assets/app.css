@@ -11353,3 +11353,51 @@ html.is-menu-open .cookie-bar, html.is-menu-open .ask-toast, html.is-menu-open .
   footer nav[aria-label="Разделы сайта"] ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 24px; }
   footer nav[aria-label="Разделы сайта"] li { margin: 0 !important; }
 }
+
+/* ==================================================================
+   Реальные специалисты (данные клиента 21.12.2026)
+   ================================================================== */
+/* Видео-знакомства нет — профиль в две колонки, без пустого места справа */
+@media (min-width: 1200px) {
+  .ah-grid--novideo { grid-template-columns: 300px minmax(0, 46rem); gap: 34px 48px; }
+}
+/* Видео: обложка — кадр из ролика, по нажатию плеер встаёт на её место */
+.ah-video[data-video] .ah-cover-bg { object-position: 0 50%; }
+video.ah-video { object-fit: contain; background: #000; aspect-ratio: 16 / 9; }
+video.ah-video:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.ah-bio-list { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+.ah-bio-list li::marker { color: var(--brand); }
+
+/* Длинные адреса почты не выходят за карточку */
+.tcard-lines a, .ah-c-val { overflow-wrap: anywhere; }
+.ah-c-txt { min-width: 0; }
+
+/* Окно «Оставить отзыв» */
+dialog.sheet--review { width: min(100% - 24px, 520px); }
+.review-text { min-height: 132px; padding-top: 12px; padding-bottom: 12px; line-height: 1.5; resize: vertical; }
+.rate { display: flex; margin-left: -8px; }
+.rate-star { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; color: #c3cabd; cursor: pointer; }
+.rate-star svg { width: 32px; height: 32px; }
+.rate-star:has(input:checked), .rate-star:has(~ .rate-star input:checked) { color: var(--brand); }
+@media (hover: hover) {
+  .rate:hover .rate-star { color: #c3cabd; }
+  .rate:hover .rate-star:hover, .rate:hover .rate-star:has(~ .rate-star:hover) { color: var(--brand); }
+}
+.rate-star:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+.rate:has(input[aria-invalid="true"]) .rate-star { color: var(--danger); }
+
+/* Объекты из CRM */
+img.is-broken { opacity: 0 !important; }
+.cat-page-gap { display: inline-grid; place-items: center; min-width: 24px; color: var(--muted); }
+
+/* Объекты из CRM: длинное значение (коммуникации) — на всю строку, описание — во всю ширину панели */
+.od-grid .od-spec li.is-long { grid-column: 1 / -1; }
+.od-grid [data-obj-desc-sec] { grid-column: 1 / -1; }
+.od-grid .od-desc { max-width: 78ch; }
+/* Слипшиеся слова в описаниях из CRM переносятся и не растягивают страницу на телефоне */
+.od-grid > * { min-width: 0; }
+.od-text { overflow-wrap: anywhere; }
+
+/* «Подтверждено» всегда отдельной строкой под заголовком статуса: у длинных статусов («Сотрудник компании») пометка больше не переносится с отступом */
+.ah-status .status-item.is-confirmed .status-title::after { display: table; margin: 6px 0 2px; }

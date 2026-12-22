@@ -194,7 +194,7 @@
           <label class="sbox-label" for="s-district">Район</label>
           <select id="s-district" name="district" class="sbox-control">
             <option value="">Любой</option>
-            <option>Центр</option><option>Заречный</option><option>Сомбатхей</option><option>9-й микрорайон</option><option>Гомзово</option><option>Ширяйково</option><option>Дубки</option><option>Пригород</option>
+            <option>Центральный</option><option>Заводской</option><option>Заречный</option><option>Пригородный</option><option>Звениговский район</option><option>Килемарский район</option><option>Куженерский район</option><option>Мари-Турекский район</option><option>Медведевский район</option><option>Моркинский район</option><option>Оршанский район</option><option>Параньгинский район</option><option>Советский район</option>
           </select>
         </div>
         <div class="sbox col-span-2 sm:col-span-1">
@@ -309,117 +309,106 @@
     </div>
 
     <div class="obj-strip" data-objects tabindex="0" aria-label="Актуальные объекты, листайте горизонтально">
-      
-<!-- Галерея в карточке (как на Авито): ведите курсором по фото — фото меняются по зонам, полоски внизу показывают номер.
-     PLACEHOLDER: дополнительные фото — другие демо-объекты; в рабочей версии все фото объекта придут из CRM. -->
-<a href="object.html?id=demo-101" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
+      <!-- Галерея в карточке (как на Авито): ведите курсором по фото — фото меняются по зонам, полоски внизу показывают номер.
+           Карточки вставляет импорт CRM (crm-import/publish.py). -->
+      <!-- crm:home:start -->
+<a href="object.html?id=111201512416638" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
   <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
-    <img src="assets/img/photos/obj-1-640.webp" srcset="assets/img/photos/obj-1-640.webp 640w, assets/img/photos/obj-1.webp 1280w" sizes="(min-width:1280px) 290px, (min-width:768px) 45vw, 90vw" alt="Светлая кухня с белыми шкафами и барной стойкой" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">
-    <img data-g="1" src="assets/img/photos/obj-2-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="2" src="assets/img/photos/obj-3-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="3" src="assets/img/photos/obj-4-640.webp" alt="" loading="lazy" decoding="async">
+    <img src="https://2bishop.ru/pictures/112015/112015_REJ300rv8zu.jpg" alt="2-комнатная квартира" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="480">
+    <img data-g="1" data-src="https://2bishop.ru/pictures/112015/112015_IYYtZfikAbBg.jpg" alt="">
+    <img data-g="2" data-src="https://2bishop.ru/pictures/112015/112015_x3F2x97ldOJA.jpg" alt="">
+    <img data-g="3" data-src="https://2bishop.ru/pictures/112015/112015_BXlEkW2QcXt.jpg" alt="">
     <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Квартира</span>
   </div>
   <div class="flex flex-1 flex-col p-4 pb-5">
-    <p class="price text-[21px] font-bold tracking-[-0.01em]">5 900 000 ₽</p>
+    <p class="price text-[21px] font-bold tracking-[-0.01em]">8 900 000 ₽</p>
     <h3 class="mt-1 text-[15px] font-medium leading-snug">2-комнатная квартира</h3>
-    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
-      <span>2-комн.</span><span>58 м²</span><span>5/9 этаж</span>
-    </p>
-    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span>Йошкар-Ола, ул. Красноармейская</span></p>
+    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted"><span>2-комн.</span><span>73 м²</span><span>5/5 этаж</span></p>
+    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Йошкар-Ола, пер. Заводской, 2</span></p>
   </div>
 </a>
-<a href="object.html?id=demo-102" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
+<a href="object.html?id=111201512416636" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
   <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
-    <img src="assets/img/photos/obj-4-640.webp" srcset="assets/img/photos/obj-4-640.webp 640w, assets/img/photos/obj-4.webp 1280w" sizes="(min-width:1280px) 290px, (min-width:768px) 45vw, 90vw" alt="Многоэтажный жилой дом на фоне неба" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">
-    <img data-g="1" src="assets/img/photos/obj-5-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="2" src="assets/img/photos/obj-6-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="3" src="assets/img/photos/obj-7-640.webp" alt="" loading="lazy" decoding="async">
+    <img src="https://2bishop.ru/pictures/112015/112015_2oyh4W1nHXD.jpg" alt="1-комнатная квартира" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="480">
+    <img data-g="1" data-src="https://2bishop.ru/pictures/112015/112015_QCN87sdNu1VS.jpg" alt="">
+    <img data-g="2" data-src="https://2bishop.ru/pictures/112015/112015_0R2wzDWd0GJd.jpg" alt="">
+    <img data-g="3" data-src="https://2bishop.ru/pictures/112015/112015_cEclSgrLk1mL.jpg" alt="">
     <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Новостройка</span>
+    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Квартира</span>
   </div>
   <div class="flex flex-1 flex-col p-4 pb-5">
-    <p class="price text-[21px] font-bold tracking-[-0.01em]">6 700 000 ₽</p>
-    <h3 class="mt-1 text-[15px] font-medium leading-snug">2-комнатная квартира в новом доме</h3>
-    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
-      <span>2-комн.</span><span>61 м²</span><span>12/17 этаж</span>
-    </p>
-    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span>Йошкар-Ола, Заречный район</span></p>
+    <p class="price text-[21px] font-bold tracking-[-0.01em]">4 100 000 ₽</p>
+    <h3 class="mt-1 text-[15px] font-medium leading-snug">1-комнатная квартира</h3>
+    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted"><span>1-комн.</span><span>30,2 м²</span><span>5/5 этаж</span></p>
+    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Йошкар-Ола, ул. Машиностроителей, 6 к. Ж</span></p>
   </div>
 </a>
-<a href="#consultation" data-intent="Покупка" data-intent-title="Узнать подробнее об объекте" data-intent-object="Дом, пгт Медведево, 9 800 000 ₽ (demo-103)" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
+<a href="object.html?id=111201512416637" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
   <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
-    <img src="assets/img/photos/obj-5-640.webp" srcset="assets/img/photos/obj-5-640.webp 640w, assets/img/photos/obj-5.webp 1280w" sizes="(min-width:1280px) 290px, (min-width:768px) 45vw, 90vw" alt="Двухэтажный частный дом среди деревьев" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">
-    <img data-g="1" src="assets/img/photos/obj-6-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="2" src="assets/img/photos/obj-7-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="3" src="assets/img/photos/obj-8-640.webp" alt="" loading="lazy" decoding="async">
+    <img src="https://2bishop.ru/pictures/112015/112015_xtLHQo0B0gbY.jpg" alt="1-комнатная квартира" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="480">
+    <img data-g="1" data-src="https://2bishop.ru/pictures/112015/112015_GgwcUGJhGW6e.jpg" alt="">
+    <img data-g="2" data-src="https://2bishop.ru/pictures/112015/112015_HAR3Gx92DDcR.jpg" alt="">
+    <img data-g="3" data-src="https://2bishop.ru/pictures/112015/112015_19EBXh3IWGLB.jpg" alt="">
+    <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Квартира</span>
+  </div>
+  <div class="flex flex-1 flex-col p-4 pb-5">
+    <p class="price text-[21px] font-bold tracking-[-0.01em]">7 900 000 ₽</p>
+    <h3 class="mt-1 text-[15px] font-medium leading-snug">1-комнатная квартира</h3>
+    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted"><span>1-комн.</span><span>46,3 м²</span><span>3/9 этаж</span></p>
+    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>с. Семеновка, ул. Интернатская, 5</span></p>
+  </div>
+</a>
+<a href="object.html?id=211201512341200" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
+  <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
+    <img src="https://2bishop.ru/pictures/112015/112015_F6lcQzcHgxVx.jpg" alt="Участок 16,28 сот." data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="480">
+    <img data-g="1" data-src="https://2bishop.ru/pictures/112015/112015_0BJ47QacjQr.jpg" alt="">
+    <img data-g="2" data-src="https://2bishop.ru/pictures/112015/112015_ZYBHLfonUT1.jpg" alt="">
+    <img data-g="3" data-src="https://2bishop.ru/pictures/112015/112015_zwrjhbdEtx1g.jpg" alt="">
+    <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Участок</span>
+  </div>
+  <div class="flex flex-1 flex-col p-4 pb-5">
+    <p class="price text-[21px] font-bold tracking-[-0.01em]">1 250 000 ₽</p>
+    <h3 class="mt-1 text-[15px] font-medium leading-snug">Участок 16,28 сот.</h3>
+    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted"><span>16,28 сот.</span><span>ИЖС</span></p>
+    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>с. Ежово</span></p>
+  </div>
+</a>
+<a href="object.html?id=211201512341197" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
+  <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
+    <img src="https://2bishop.ru/pictures/112015/112015_RpqCFUaph0hC.jpg" alt="Дом с участком" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="480">
+    <img data-g="1" data-src="https://2bishop.ru/pictures/112015/112015_tqQO9wnldGid.jpg" alt="">
+    <img data-g="2" data-src="https://2bishop.ru/pictures/112015/112015_KaOherY9xij8.jpg" alt="">
+    <img data-g="3" data-src="https://2bishop.ru/pictures/112015/112015_NTexehjOKi4D.jpg" alt="">
     <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Дом</span>
   </div>
   <div class="flex flex-1 flex-col p-4 pb-5">
-    <p class="price text-[21px] font-bold tracking-[-0.01em]">9 800 000 ₽</p>
+    <p class="price text-[21px] font-bold tracking-[-0.01em]">12 300 000 ₽</p>
     <h3 class="mt-1 text-[15px] font-medium leading-snug">Дом с участком</h3>
-    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
-      <span>142 м²</span><span>участок 9 сот.</span>
-    </p>
-    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span>Йошкар-Ола, пгт Медведево</span></p>
+    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted"><span>131,4 м²</span><span>участок 7,4 сот.</span></p>
+    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>д. Загуры, ул. Зелёная, 26</span></p>
   </div>
 </a>
-<a href="object.html?id=demo-104" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
+<a href="object.html?id=211201512341188" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
   <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
-    <img src="assets/img/photos/obj-2-640.webp" srcset="assets/img/photos/obj-2-640.webp 640w, assets/img/photos/obj-2.webp 1280w" sizes="(min-width:1280px) 290px, (min-width:768px) 45vw, 90vw" alt="Спальня с большим окном и утренним светом" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">
-    <img data-g="1" src="assets/img/photos/obj-3-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="2" src="assets/img/photos/obj-4-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="3" src="assets/img/photos/obj-5-640.webp" alt="" loading="lazy" decoding="async">
+    <img src="https://2bishop.ru/pictures/112015/112015_XtojuEftvlE7.jpg" alt="Коттедж с участком" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="480">
+    <img data-g="1" data-src="https://2bishop.ru/pictures/112015/112015_6izuSomseHl.jpg" alt="">
+    <img data-g="2" data-src="https://2bishop.ru/pictures/112015/112015_PuKMmUXzVhj3.jpg" alt="">
+    <img data-g="3" data-src="https://2bishop.ru/pictures/112015/112015_nyCYjVlisJ.jpg" alt="">
     <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Квартира</span>
+    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Дом</span>
   </div>
   <div class="flex flex-1 flex-col p-4 pb-5">
-    <p class="price text-[21px] font-bold tracking-[-0.01em]">3 850 000 ₽</p>
-    <h3 class="mt-1 text-[15px] font-medium leading-snug">1-комнатная квартира</h3>
-    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
-      <span>1-комн.</span><span>38 м²</span><span>3/10 этаж</span>
-    </p>
-    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span>Йошкар-Ола, мкр. Сомбатхей</span></p>
+    <p class="price text-[21px] font-bold tracking-[-0.01em]">23 000 000 ₽</p>
+    <h3 class="mt-1 text-[15px] font-medium leading-snug">Коттедж с участком</h3>
+    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted"><span>200 м²</span><span>участок 21,7 сот.</span></p>
+    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>д. Старое Комино, ул. Осенняя, 5</span></p>
   </div>
 </a>
-<a href="object.html?id=demo-105" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
-  <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
-    <img src="assets/img/photos/obj-3-640.webp" srcset="assets/img/photos/obj-3-640.webp 640w, assets/img/photos/obj-3.webp 1280w" sizes="(min-width:1280px) 290px, (min-width:768px) 45vw, 90vw" alt="Гостиная с панорамными окнами и обеденным столом" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">
-    <img data-g="1" src="assets/img/photos/obj-4-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="2" src="assets/img/photos/obj-5-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="3" src="assets/img/photos/obj-6-640.webp" alt="" loading="lazy" decoding="async">
-    <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Квартира</span>
-  </div>
-  <div class="flex flex-1 flex-col p-4 pb-5">
-    <p class="price text-[21px] font-bold tracking-[-0.01em]">7 450 000 ₽</p>
-    <h3 class="mt-1 text-[15px] font-medium leading-snug">3-комнатная квартира</h3>
-    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
-      <span>3-комн.</span><span>76 м²</span><span>2/5 этаж</span>
-    </p>
-    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span>Йошкар-Ола, бульвар Чавайна</span></p>
-  </div>
-</a>
-<a href="object.html?id=demo-106" class="obj-card obj-link group relative flex flex-col overflow-hidden rounded-tile bg-white">
-  <div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
-    <img src="assets/img/photos/obj-8-640.webp" srcset="assets/img/photos/obj-8-640.webp 640w, assets/img/photos/obj-8.webp 1280w" sizes="(min-width:1280px) 290px, (min-width:768px) 45vw, 90vw" alt="Белый современный жилой дом с балконами" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">
-    <img data-g="1" src="assets/img/photos/obj-1-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="2" src="assets/img/photos/obj-2-640.webp" alt="" loading="lazy" decoding="async">
-    <img data-g="3" src="assets/img/photos/obj-3-640.webp" alt="" loading="lazy" decoding="async">
-    <span class="obj-segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">Новостройка</span>
-  </div>
-  <div class="flex flex-1 flex-col p-4 pb-5">
-    <p class="price text-[21px] font-bold tracking-[-0.01em]">3 200 000 ₽</p>
-    <h3 class="mt-1 text-[15px] font-medium leading-snug">Квартира-студия</h3>
-    <p class="mt-1 flex flex-wrap gap-x-3 text-[14px] text-muted">
-      <span>студия</span><span>27 м²</span><span>8/16 этаж</span>
-    </p>
-    <p class="mt-3 flex items-start gap-1.5 text-[14px] text-ink"><svg class="mt-[3px] h-4 w-4 flex-none text-brand-ink" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span>Йошкар-Ола, 9-й микрорайон</span></p>
-  </div>
-</a>
+      <!-- crm:home:end -->
     </div>
 
     <div class="mt-8 flex justify-center lg:mt-10">

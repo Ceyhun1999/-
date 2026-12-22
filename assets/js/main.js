@@ -300,6 +300,7 @@ function initLeadForms() {
 
     const validate = (el) => {
       let ok = el.type === 'checkbox' ? el.checked : el.value.trim().length > 0;
+      if (el.type === 'radio') ok = !!form.elements[el.name].value; // оценка: выбран любой вариант группы
       if (ok && el.hasAttribute('data-phone')) ok = el.value.replace(/\D/g, '').length === 11;
       if (ok && el.hasAttribute('data-email')) ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim());
       const err = document.getElementById(el.getAttribute('aria-describedby'));
@@ -307,6 +308,9 @@ function initLeadForms() {
       if (err) { err.hidden = ok; err.textContent = ok ? '' : el.dataset.msg; }
       return ok;
     };
+    fields.filter((el) => el.type === 'radio').forEach((el) => {
+      $$(`input[name="${el.name}"]`, form).forEach((r) => r.addEventListener('change', () => validate(el)));
+    });
     fields.forEach((el) => {
       el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => {
         if (el.getAttribute('aria-invalid') === 'true' || el.type === 'checkbox') validate(el);
@@ -468,7 +472,10 @@ function initObjGallery(root = document) {
       segs.forEach((sg, k) => sg.classList.toggle('is-on', k === i));
     };
     segs[0]?.classList.add('is-on');
-    imgs.forEach((im) => { im.loading = 'eager'; });   // догружаем остальные фото при первом взаимодействии
+    // Остальные фото догружаем, когда посетитель навёл курсор или коснулся карточки
+    const loadRest = () => imgs.forEach((im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+    media.addEventListener('pointerenter', loadRest, { once: true });
+    media.addEventListener('touchstart', loadRest, { once: true, passive: true });
     media.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
       const r = media.getBoundingClientRect();
@@ -728,6 +735,21 @@ function initDocs() {
   });
 }
 
+/* ---------- Видео-знакомство: файл грузится только по нажатию, плеер встаёт на место обложки ---------- */
+function initAgentVideo() {
+  $$('[data-video]').forEach((btn) => btn.addEventListener('click', () => {
+    const v = document.createElement('video');
+    v.className = 'ah-video';
+    v.controls = true;
+    v.playsInline = true;
+    v.src = btn.dataset.video;
+    v.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Смотреть видео: ', 'Видео: '));
+    btn.replaceWith(v);
+    v.focus();
+    v.play().catch(() => {});
+  }));
+}
+
 /* ---------- Объекты специалиста: пустое состояние (например, у администратора объектов нет).
    В прототипе показывается по ссылке agent.html?objects=0 ---------- */
 function initAgentObjects() {
@@ -783,6 +805,18 @@ function initRevSwiper() {
 }
 
 
+/* ---------- «Оставить отзыв»: окно; reviews.html?agent=<код>#review открывает его с выбранным специалистом ---------- */
+function initReviewForm() {
+  const dialog = $('[data-review]');
+  if (!dialog) return;
+  $$('[data-open-review]').forEach((b) => b.addEventListener('click', () => openDialog(dialog, b)));
+  if (location.hash !== '#review') return;
+  const sel = $('select[name="agent"]', dialog);
+  const id = new URLSearchParams(location.search).get('agent');
+  if ([...sel.options].some((o) => o.value === id)) sel.value = id;
+  openDialog(dialog, $('[data-open-review]'));
+}
+
 /* ---------- Страница «Отзывы»: сортировка по дате ---------- */
 function initReviewsSort() {
   const sel = $('[data-rv-sort]'); const list = $('[data-rv-list]');
@@ -830,6 +864,9 @@ function initHashDetails() {
   window.addEventListener('hashchange', open);
 }
 
+// Фото с сервера CRM могло пропасть: вместо значка битой картинки остаётся ровный фон
+document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG' && /2bishop\.ru/.test(e.target.src)) e.target.classList.add('is-broken'); }, true);
+
 window.PL = { initObjGallery, openDialog };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -839,6 +876,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initDocsSwiper();
   initDocs();
   initAgentObjects();
+  initAgentVideo();
+  initReviewForm();
   initMenu();
   initCity();
   initDialogs();

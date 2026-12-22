@@ -97,8 +97,7 @@
   <main id="main">
   <!-- Страница «Наша команда». Правки заказчика: без фильтров по направлениям, без специализаций и опыта на карточках,
        без «облачков» со статистикой, без Telegram. На карточке: ФИО, должность, контакты (MAX — основной канал).
-       Зелёное свечение — специалист аттестован и/или застрахован (предложение заказчика).
-       PLACEHOLDER: все люди, фото, телефоны и ссылки — заглушки; фото вырезаны из согласованного макета. -->
+       Зелёное свечение — специалист аттестован и/или застрахован (предложение заказчика). -->
   <!-- Баннер по макету владельца: фото офиса справа растворяется в белый, слева хлебные крошки, заголовок с зелёной чертой и текст.
        Плашки «50+ риелторов / 10 000+ сделок / 12 лет» из макета не выводим: клиент просил их убрать, цифры не подтверждены.
        PLACEHOLDER: фото офиса newteam.png прислал владелец (визуализация), заменить реальным фото офиса. -->
@@ -116,10 +115,9 @@
   </section>
 
   <!-- Карточки специалистов — точная копия макета владельца (по его прямому указанию).
-       Telegram и WhatsApp не используются. Метка — формат работы: «Отдел продаж» или «Коворкинг» (PLACEHOLDER, задаётся в админке).
+       Telegram и WhatsApp не используются. Метка — формат работы: «Отдел продаж» или «Коворкинг» (задаётся в админке).
        Должности — только из списка клиента: Руководитель / Администратор и ипотечный брокер (один человек, заказчик 2026-12-11) / Юрист / Специалист по недвижимости.
-       
-       PLACEHOLDER: люди, фото, должности, опыт и контакты — из макета, заменить данными заказчика. -->
+       Люди, фото, контакты и формат работы — данные клиента от 21.12.2026. Ссылки MAX и ВКонтакте — PLACEHOLDER -->
   <section class="bg-white pb-12 pt-10 lg:pb-16 lg:pt-14" aria-labelledby="tcards-title">
     <div class="wrap wrap-wide">
       <h2 id="tcards-title" class="sr-only">Специалисты</h2>
@@ -127,143 +125,600 @@
            (поля «Аттестован», «Застрахован» в админке). Без статусов — обычная карточка, без пометок «не подтверждено». -->
       <ul class="tcards">
         <li class="tcard is-verified">
-          <img class="tcard-photo" src="assets/img/team/agent-sokolova.webp" alt="" width="342" height="528" loading="lazy" decoding="async">
+          <img class="tcard-photo" src="assets/img/agents/vasileva.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
           <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent.html">Соколова<br>Мария Сергеевна</a></h3>
+            <h3 class="tcard-name"><a href="agent-vasileva.html">Васильева<br>Ирина Геннадьевна</a></h3>
+            <p class="tcard-role">Руководитель</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177014046">+7 917 701-40-46</a></li>
+              <li><a href="mailto:96-14-96@mail.ru">96-14-96<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79177014046" aria-label="Позвонить: Ирина Васильева"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ирина Васильева" data-stub-text="Ирина Васильева на связи в MAX по номеру +7 917 701-40-46. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ирина Васильева"><span class="ic-max" aria-hidden="true"></span></a></li>
+              <li><a class="tcard-ic" href="https://vk.ru/polezno_12" target="_blank" rel="noopener" aria-label="ВКонтакте: группа «Полезные люди»"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/kozhina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-kozhina.html">Кожина<br>Светлана Сергеевна</a></h3>
+            <p class="tcard-role">Администратор и ипотечный брокер</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79278827904">+7 927 882-79-04</a></li>
+              <li><a href="mailto:svetlanakozhina.sk@gmail.com">svetlanakozhina.sk<wbr>@gmail.com</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79278827904" aria-label="Позвонить: Светлана Кожина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Светлана Кожина" data-stub-text="Светлана Кожина на связи в MAX по номеру +7 927 882-79-04. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Светлана Кожина"><span class="ic-max" aria-hidden="true"></span></a></li>
+              <li><a class="tcard-ic" href="https://vk.ru/polezno_12" target="_blank" rel="noopener" aria-label="ВКонтакте: группа «Полезные люди»"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/gabova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-gabova.html">Габова<br>Мария Сергеевна</a></h3>
+            <p class="tcard-role">Юрист</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79625887904">+7 962 588-79-04</a></li>
+              <li><a href="mailto:440054@list.ru">440054<wbr>@list.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79625887904" aria-label="Позвонить: Мария Габова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Мария Габова" data-stub-text="Мария Габова на связи в MAX по номеру +7 962 588-79-04. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Мария Габова"><span class="ic-max" aria-hidden="true"></span></a></li>
+              <li><a class="tcard-ic" href="https://vk.ru/polezno_12" target="_blank" rel="noopener" aria-label="ВКонтакте: группа «Полезные люди»"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/ablinova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-ablinova.html">Аблинова<br>Наталия Юрьевна</a></h3>
             <p class="tcard-role">Специалист по недвижимости</p>
             <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
             <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177190819">+7 917 719-08-19</a></li>
+              <li><a href="mailto:petuchova-nata-1989@mail.ru">petuchova-nata-1989<wbr>@mail.ru</a></li>
             </ul>
             <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Мария Соколова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Мария Соколова"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Мария Соколова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
+              <li><a class="tcard-ic" href="tel:+79177190819" aria-label="Позвонить: Наталия Аблинова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Наталия Аблинова" data-stub-text="Наталия Аблинова на связи в MAX по номеру +7 917 719-08-19. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Наталия Аблинова"><span class="ic-max" aria-hidden="true"></span></a></li>
             </ul>
           </div>
         </li>
         <li class="tcard is-verified">
-          <img class="tcard-photo" src="assets/img/team/agent-2.webp" alt="" width="264" height="376" loading="lazy" decoding="async">
+          <img class="tcard-photo" src="assets/img/agents/alimova-nyu.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
           <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent-ip.html">Иванов<br>Дмитрий Алексеевич</a></h3>
-            <p class="tcard-role">Руководитель</p>
+            <h3 class="tcard-name"><a href="agent-alimova-nyu.html">Алимова<br>Наталья Юрьевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177076833">+7 917 707-68-33</a></li>
+              <li><a href="mailto:megapolis1712@bk.ru">megapolis1712<wbr>@bk.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79177076833" aria-label="Позвонить: Наталья Алимова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Наталья Алимова" data-stub-text="Наталья Алимова на связи в MAX по номеру +7 917 707-68-33. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Наталья Алимова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/andryushchenko.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-andryushchenko.html">Андрющенко<br>Надежда Анатольевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79278866667">+7 927 886-66-67</a></li>
+              <li><a href="mailto:nadyshka_aa@mail.ru">nadyshka_aa<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79278866667" aria-label="Позвонить: Надежда Андрющенко"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Надежда Андрющенко" data-stub-text="Надежда Андрющенко на связи в MAX по номеру +7 927 886-66-67. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Надежда Андрющенко"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/belovalova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-belovalova.html">Беловалова<br>Ирина Владиановна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79278885677">+7 927 888-56-77</a></li>
+              <li><a href="mailto:ibelovalova@mail.ru">ibelovalova<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79278885677" aria-label="Позвонить: Ирина Беловалова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ирина Беловалова" data-stub-text="Ирина Беловалова на связи в MAX по номеру +7 927 888-56-77. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ирина Беловалова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/vichuzhanina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-vichuzhanina.html">Вичужанина<br>Анна Владимировна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79053793878">+7 905 379-38-78</a></li>
+              <li><a href="mailto:annavicuzanina94@gmail.com">annavicuzanina94<wbr>@gmail.com</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79053793878" aria-label="Позвонить: Анна Вичужанина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Анна Вичужанина" data-stub-text="Анна Вичужанина на связи в MAX по номеру +7 905 379-38-78. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Анна Вичужанина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/davydova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-davydova.html">Давыдова<br>Лилия Тагировна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79194195655">+7 919 419-56-55</a></li>
+              <li><a href="mailto:lilya1987@inbox.ru">lilya1987<wbr>@inbox.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79194195655" aria-label="Позвонить: Лилия Давыдова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Лилия Давыдова" data-stub-text="Лилия Давыдова на связи в MAX по номеру +7 919 419-56-55. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Лилия Давыдова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/zagaynova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-zagaynova.html">Загайнова<br>Любовь Александровна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877186801">+7 987 718-68-01</a></li>
+              <li><a href="mailto:lubazagainova@gmail.com">lubazagainova<wbr>@gmail.com</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877186801" aria-label="Позвонить: Любовь Загайнова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Любовь Загайнова" data-stub-text="Любовь Загайнова на связи в MAX по номеру +7 987 718-68-01. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Любовь Загайнова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/ivanova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-ivanova.html">Иванова<br>Ольга Николаевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877037518">+7 987 703-75-18</a></li>
+              <li><a href="mailto:olga12russ@yandex.ru">olga12russ<wbr>@yandex.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877037518" aria-label="Позвонить: Ольга Иванова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ольга Иванова" data-stub-text="Ольга Иванова на связи в MAX по номеру +7 987 703-75-18. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ольга Иванова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/kalmykova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-kalmykova.html">Калмыкова<br>Ирина Вячеславовна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877013100">+7 987 701-31-00</a></li>
+              <li><a href="mailto:irina.kalmykova.84@mail.ru">irina.kalmykova.84<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877013100" aria-label="Позвонить: Ирина Калмыкова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ирина Калмыкова" data-stub-text="Ирина Калмыкова на связи в MAX по номеру +7 987 701-31-00. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ирина Калмыкова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/komarova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-komarova.html">Комарова<br>Ирина Ивановна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877349508">+7 987 734-95-08</a></li>
+              <li><a href="mailto:ira.rieltor.5@mail.ru">ira.rieltor.5<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877349508" aria-label="Позвонить: Ирина Комарова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ирина Комарова" data-stub-text="Ирина Комарова на связи в MAX по номеру +7 987 734-95-08. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ирина Комарова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/kornilova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-kornilova.html">Корнилова<br>Елена Сергеевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877084105">+7 987 708-41-05</a></li>
+              <li><a href="mailto:moc4alovae@yandex.ru">moc4alovae<wbr>@yandex.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877084105" aria-label="Позвонить: Елена Корнилова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Елена Корнилова" data-stub-text="Елена Корнилова на связи в MAX по номеру +7 987 708-41-05. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Елена Корнилова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/marasanova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-marasanova.html">Марасанова<br>Татьяна Васильевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79648648845">+7 964 864-88-45</a></li>
+              <li><a href="mailto:marasanova.tanya@mail.ru">marasanova.tanya<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79648648845" aria-label="Позвонить: Татьяна Марасанова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Татьяна Марасанова" data-stub-text="Татьяна Марасанова на связи в MAX по номеру +7 964 864-88-45. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Татьяна Марасанова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/pankov.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-pankov.html">Панков<br>Олег Викторович</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
             <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестован, застрахован</p>
             <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177065358">+7 917 706-53-58</a></li>
+              <li><a href="mailto:pankov25@mail.ru">pankov25<wbr>@mail.ru</a></li>
             </ul>
             <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Дмитрий Иванов"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Дмитрий Иванов"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Дмитрий Иванов"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
+              <li><a class="tcard-ic" href="tel:+79177065358" aria-label="Позвонить: Олег Панков"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Олег Панков" data-stub-text="Олег Панков на связи в MAX по номеру +7 917 706-53-58. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Олег Панков"><span class="ic-max" aria-hidden="true"></span></a></li>
             </ul>
           </div>
         </li>
         <li class="tcard is-verified">
-          <img class="tcard-photo" src="assets/img/team/agent-3.webp" alt="" width="264" height="376" loading="lazy" decoding="async">
+          <img class="tcard-photo" src="assets/img/agents/polushina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
           <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent-insured.html">Кузнецова<br>Елена Владимировна</a></h3>
+            <h3 class="tcard-name"><a href="agent-polushina.html">Полушина<br>Ирина Алексеевна</a></h3>
             <p class="tcard-role">Специалист по недвижимости</p>
-            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Застрахована</p>
-            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
-            </ul>
-            <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Елена Кузнецова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Елена Кузнецова"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Елена Кузнецова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
-            </ul>
-          </div>
-        </li>
-        <li class="tcard is-verified">
-          <img class="tcard-photo" src="assets/img/team/agent-4.webp" alt="" width="264" height="376" loading="lazy" decoding="async">
-          <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent-attested.html">Орлов<br>Андрей Викторович</a></h3>
-            <p class="tcard-role">Специалист по недвижимости</p>
-            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестован</p>
-            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
-            </ul>
-            <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Андрей Орлов"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Андрей Орлов"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Андрей Орлов"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
-            </ul>
-          </div>
-        </li>
-        <li class="tcard">
-          <img class="tcard-photo" src="assets/img/team/agent-5.webp" alt="" width="264" height="376" loading="lazy" decoding="async">
-          <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent-none.html">Морозова<br>Ольга Игоревна</a></h3>
-            <p class="tcard-role">Администратор и ипотечный брокер</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
             <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79023297305">+7 902 329-73-05</a></li>
+              <li><a href="mailto:irina.polushina14.04.1970@gmail.com">irina.polushina14.04.1970<wbr>@gmail.com</a></li>
             </ul>
             <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Ольга Морозова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Ольга Морозова"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Ольга Морозова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
-            </ul>
-          </div>
-        </li>
-        <li class="tcard">
-          <img class="tcard-photo" src="assets/img/team/agent-6.webp" alt="" width="264" height="376" loading="lazy" decoding="async">
-          <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent-ip-basic.html">Волков<br>Максим Сергеевич</a></h3>
-            <p class="tcard-role">Специалист по недвижимости</p>
-            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
-            </ul>
-            <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Максим Волков"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Максим Волков"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Максим Волков"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
-            </ul>
-          </div>
-        </li>
-        <li class="tcard">
-          <img class="tcard-photo" src="assets/img/team/agent-7.webp" alt="" width="264" height="376" loading="lazy" decoding="async">
-          <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent-basic.html">Громова<br>Наталья Павловна</a></h3>
-            <p class="tcard-role">Юрист</p>
-            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
-            </ul>
-            <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Наталья Громова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Наталья Громова"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Наталья Громова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
+              <li><a class="tcard-ic" href="tel:+79023297305" aria-label="Позвонить: Ирина Полушина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ирина Полушина" data-stub-text="Ирина Полушина на связи в MAX по номеру +7 902 329-73-05. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ирина Полушина"><span class="ic-max" aria-hidden="true"></span></a></li>
             </ul>
           </div>
         </li>
         <li class="tcard is-verified">
-          <img class="tcard-photo" src="assets/img/team/agent-8.webp" alt="" width="264" height="376" loading="lazy" decoding="async">
+          <img class="tcard-photo" src="assets/img/agents/retina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
           <div class="tcard-body">
-            <h3 class="tcard-name"><a href="agent-insured-ip.html">Беляев<br>Роман Игоревич</a></h3>
+            <h3 class="tcard-name"><a href="agent-retina.html">Ретина<br>Татьяна Сергеевна</a></h3>
             <p class="tcard-role">Специалист по недвижимости</p>
-            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Застрахован</p>
-            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
-            <ul class="tcard-lines"><!-- PLACEHOLDER: телефон и почта специалиста -->
-              <li><a href="tel:+79000000000">+7 (9XX) XXX-XX-XX</a></li>
-              <li><a href="mailto:info@example.ru">почта уточняется</a></li>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79023252553">+7 902 325-25-53</a></li>
+              <li><a href="mailto:tatyana.sr967@gmail.com">tatyana.sr967<wbr>@gmail.com</a></li>
             </ul>
             <ul class="tcard-contacts">
-              <li><a class="tcard-ic" href="tel:+79000000000" aria-label="Позвонить: Роман Беляев"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="MAX специалиста" aria-label="MAX: Роман Беляев"><span class="ic-max" aria-hidden="true"></span></a></li>
-              <li><a class="tcard-ic" href="#" data-stub="ВКонтакте специалиста" aria-label="ВКонтакте: Роман Беляев"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a></li>
+              <li><a class="tcard-ic" href="tel:+79023252553" aria-label="Позвонить: Татьяна Ретина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Татьяна Ретина" data-stub-text="Татьяна Ретина на связи в MAX по номеру +7 902 325-25-53. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Татьяна Ретина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/romanova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-romanova.html">Романова<br>Наталья Аркадьевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79194181805">+7 919 418-18-05</a></li>
+              <li><a href="mailto:decorplit@mail.ru">decorplit<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79194181805" aria-label="Позвонить: Наталья Романова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Наталья Романова" data-stub-text="Наталья Романова на связи в MAX по номеру +7 919 418-18-05. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Наталья Романова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/smirnova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-smirnova.html">Смирнова<br>Нина Сергеевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877121215">+7 987 712-12-15</a></li>
+              <li><a href="mailto:megapolis395191@mail.ru">megapolis395191<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877121215" aria-label="Позвонить: Нина Смирнова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Нина Смирнова" data-stub-text="Нина Смирнова на связи в MAX по номеру +7 987 712-12-15. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Нина Смирнова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/sredina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-sredina.html">Средина<br>Анна Александровна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877249158">+7 987 724-91-58</a></li>
+              <li><a href="mailto:annyshka595@gmail.com">annyshka595<wbr>@gmail.com</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877249158" aria-label="Позвонить: Анна Средина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Анна Средина" data-stub-text="Анна Средина на связи в MAX по номеру +7 987 724-91-58. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Анна Средина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/teterina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-teterina.html">Тетерина<br>Ирина Станиславовна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177047487">+7 917 704-74-87</a></li>
+              <li><a href="mailto:irino4ka0509@mail.ru">irino4ka0509<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79177047487" aria-label="Позвонить: Ирина Тетерина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ирина Тетерина" data-stub-text="Ирина Тетерина на связи в MAX по номеру +7 917 704-74-87. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ирина Тетерина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/unzhakova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-unzhakova.html">Унжакова<br>Ирина Владимировна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877024824">+7 987 702-48-24</a></li>
+              <li><a href="mailto:iris8884@mail.ru">iris8884<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877024824" aria-label="Позвонить: Ирина Унжакова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ирина Унжакова" data-stub-text="Ирина Унжакова на связи в MAX по номеру +7 987 702-48-24. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ирина Унжакова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/shtoyko.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-shtoyko.html">Штойко<br>Константин Юрьевич</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестован, застрахован</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79278793171">+7 927 879-31-71</a></li>
+              <li><a href="mailto:shtoyko1987@gmail.com">shtoyko1987<wbr>@gmail.com</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79278793171" aria-label="Позвонить: Константин Штойко"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Константин Штойко" data-stub-text="Константин Штойко на связи в MAX по номеру +7 927 879-31-71. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Константин Штойко"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/yagovkina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-yagovkina.html">Яговкина<br>Ольга Николаевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79379396305">+7 937 939-63-05</a></li>
+              <li><a href="mailto:olga.crems777@yandex.ru">olga.crems777<wbr>@yandex.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79379396305" aria-label="Позвонить: Ольга Яговкина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ольга Яговкина" data-stub-text="Ольга Яговкина на связи в MAX по номеру +7 937 939-63-05. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ольга Яговкина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/yalalieva.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-yalalieva.html">Ялалиева<br>Альфия Нурисламовна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Отдел продаж</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79877107582">+7 987 710-75-82</a></li>
+              <li><a href="mailto:almirayal0408@mail.ru">almirayal0408<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79877107582" aria-label="Позвонить: Альфия Ялалиева"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Альфия Ялалиева" data-stub-text="Альфия Ялалиева на связи в MAX по номеру +7 987 710-75-82. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Альфия Ялалиева"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/alimova-na.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-alimova-na.html">Алимова<br>Наталья Александровна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79677579609">+7 967 757-96-09</a></li>
+              <li><a href="mailto:309609@mail.ru">309609<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79677579609" aria-label="Позвонить: Наталья Алимова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Наталья Алимова" data-stub-text="Наталья Алимова на связи в MAX по номеру +7 967 757-96-09. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Наталья Алимова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/bruhal.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-bruhal.html">Брухаль<br>Елена Викторовна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79027441100">+7 902 744-11-00</a></li>
+              <li><a href="mailto:elen.br@mail.ru">elen.br<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79027441100" aria-label="Позвонить: Елена Брухаль"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Елена Брухаль" data-stub-text="Елена Брухаль на связи в MAX по номеру +7 902 744-11-00. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Елена Брухаль"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/engisaeva.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-engisaeva.html">Енгисаева<br>Ольга Владимировна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79648646446">+7 964 864-64-46</a></li>
+              <li><a href="mailto:olga.engisaeva@yandex.ru">olga.engisaeva<wbr>@yandex.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79648646446" aria-label="Позвонить: Ольга Енгисаева"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ольга Енгисаева" data-stub-text="Ольга Енгисаева на связи в MAX по номеру +7 964 864-64-46. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ольга Енгисаева"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/kuklina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-kuklina.html">Куклина<br>Ольга Геннадьевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177132028">+7 917 713-20-28</a></li>
+              <li><a href="mailto:idealgrupp@mail.ru">idealgrupp<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79177132028" aria-label="Позвонить: Ольга Куклина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Ольга Куклина" data-stub-text="Ольга Куклина на связи в MAX по номеру +7 917 713-20-28. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Ольга Куклина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/ladina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-ladina.html">Ладина<br>Алия Римовна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177127980">+7 917 712-79-80</a></li>
+              <li><a href="mailto:lad_aliya@mail.ru">lad_aliya<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79177127980" aria-label="Позвонить: Алия Ладина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Алия Ладина" data-stub-text="Алия Ладина на связи в MAX по номеру +7 917 712-79-80. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Алия Ладина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/oleshkina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-oleshkina.html">Олешкина<br>Татьяна Анатольевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79023268858">+7 902 326-88-58</a></li>
+              <li><a href="mailto:oleshkina.70@mail.ru">oleshkina.70<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79023268858" aria-label="Позвонить: Татьяна Олешкина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Татьяна Олешкина" data-stub-text="Татьяна Олешкина на связи в MAX по номеру +7 902 326-88-58. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Татьяна Олешкина"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/orekhova.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-orekhova.html">Орехова<br>Татьяна Владимировна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79177107176">+7 917 710-71-76</a></li>
+              <li><a href="mailto:9177107176@mail.ru">9177107176<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79177107176" aria-label="Позвонить: Татьяна Орехова"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Татьяна Орехова" data-stub-text="Татьяна Орехова на связи в MAX по номеру +7 917 710-71-76. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Татьяна Орехова"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/rozhenkov.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-rozhenkov.html">Роженков<br>Михаил Александрович</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестован, застрахован</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79027354373">+7 902 735-43-73</a></li>
+              <li><a href="mailto:9027354373@mail.ru">9027354373<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79027354373" aria-label="Позвонить: Михаил Роженков"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Михаил Роженков" data-stub-text="Михаил Роженков на связи в MAX по номеру +7 902 735-43-73. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Михаил Роженков"><span class="ic-max" aria-hidden="true"></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="tcard is-verified">
+          <img class="tcard-photo" src="assets/img/agents/fedkina.webp" alt="" width="340" height="516" loading="lazy" decoding="async">
+          <div class="tcard-body">
+            <h3 class="tcard-name"><a href="agent-fedkina.html">Федькина<br>Наталия Витальевна</a></h3>
+            <p class="tcard-role">Специалист по недвижимости</p>
+            <p class="tcard-status"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Аттестована, застрахована</p>
+            <ul class="tcard-tags"><li class="tcard-tag">Коворкинг</li></ul>
+            <ul class="tcard-lines">
+              <li><a href="tel:+79024303088">+7 902 430-30-88</a></li>
+              <li><a href="mailto:nataliy-fed@mail.ru">nataliy-fed<wbr>@mail.ru</a></li>
+            </ul>
+            <ul class="tcard-contacts">
+              <li><a class="tcard-ic" href="tel:+79024303088" aria-label="Позвонить: Наталия Федькина"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li>
+              <li><a class="tcard-ic" href="#" data-stub="MAX: Наталия Федькина" data-stub-text="Наталия Федькина на связи в MAX по номеру +7 902 430-30-88. Найдите этот номер в поиске MAX и напишите." aria-label="MAX: Наталия Федькина"><span class="ic-max" aria-hidden="true"></span></a></li>
             </ul>
           </div>
         </li>

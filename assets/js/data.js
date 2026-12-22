@@ -114,7 +114,41 @@
   };
 
   const agents = {
-    sokolova: { id: 'sokolova', name: 'Мария Соколова', role: 'Специалист по недвижимости', photo: 'assets/img/team/agent-sokolova.webp', phone: '+7 (9XX) XXX-XX-XX', tel: '+79000000000', url: 'agent.html' },
+    "vasileva": {"id": "vasileva", "name": "Ирина Васильева", "role": "Руководитель", "photo": "assets/img/agents/vasileva.webp", "phone": "+7 917 701-40-46", "tel": "+79177014046", "url": "agent-vasileva.html"},
+    "kozhina": {"id": "kozhina", "name": "Светлана Кожина", "role": "Администратор и ипотечный брокер", "photo": "assets/img/agents/kozhina.webp", "phone": "+7 927 882-79-04", "tel": "+79278827904", "url": "agent-kozhina.html"},
+    "gabova": {"id": "gabova", "name": "Мария Габова", "role": "Юрист", "photo": "assets/img/agents/gabova.webp", "phone": "+7 962 588-79-04", "tel": "+79625887904", "url": "agent-gabova.html"},
+    "ablinova": {"id": "ablinova", "name": "Наталия Аблинова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/ablinova.webp", "phone": "+7 917 719-08-19", "tel": "+79177190819", "url": "agent-ablinova.html"},
+    "alimova-nyu": {"id": "alimova-nyu", "name": "Наталья Алимова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/alimova-nyu.webp", "phone": "+7 917 707-68-33", "tel": "+79177076833", "url": "agent-alimova-nyu.html"},
+    "andryushchenko": {"id": "andryushchenko", "name": "Надежда Андрющенко", "role": "Специалист по недвижимости", "photo": "assets/img/agents/andryushchenko.webp", "phone": "+7 927 886-66-67", "tel": "+79278866667", "url": "agent-andryushchenko.html"},
+    "belovalova": {"id": "belovalova", "name": "Ирина Беловалова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/belovalova.webp", "phone": "+7 927 888-56-77", "tel": "+79278885677", "url": "agent-belovalova.html"},
+    "vichuzhanina": {"id": "vichuzhanina", "name": "Анна Вичужанина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/vichuzhanina.webp", "phone": "+7 905 379-38-78", "tel": "+79053793878", "url": "agent-vichuzhanina.html"},
+    "davydova": {"id": "davydova", "name": "Лилия Давыдова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/davydova.webp", "phone": "+7 919 419-56-55", "tel": "+79194195655", "url": "agent-davydova.html"},
+    "zagaynova": {"id": "zagaynova", "name": "Любовь Загайнова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/zagaynova.webp", "phone": "+7 987 718-68-01", "tel": "+79877186801", "url": "agent-zagaynova.html"},
+    "ivanova": {"id": "ivanova", "name": "Ольга Иванова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/ivanova.webp", "phone": "+7 987 703-75-18", "tel": "+79877037518", "url": "agent-ivanova.html"},
+    "kalmykova": {"id": "kalmykova", "name": "Ирина Калмыкова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/kalmykova.webp", "phone": "+7 987 701-31-00", "tel": "+79877013100", "url": "agent-kalmykova.html"},
+    "komarova": {"id": "komarova", "name": "Ирина Комарова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/komarova.webp", "phone": "+7 987 734-95-08", "tel": "+79877349508", "url": "agent-komarova.html"},
+    "kornilova": {"id": "kornilova", "name": "Елена Корнилова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/kornilova.webp", "phone": "+7 987 708-41-05", "tel": "+79877084105", "url": "agent-kornilova.html"},
+    "marasanova": {"id": "marasanova", "name": "Татьяна Марасанова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/marasanova.webp", "phone": "+7 964 864-88-45", "tel": "+79648648845", "url": "agent-marasanova.html"},
+    "pankov": {"id": "pankov", "name": "Олег Панков", "role": "Специалист по недвижимости", "photo": "assets/img/agents/pankov.webp", "phone": "+7 917 706-53-58", "tel": "+79177065358", "url": "agent-pankov.html"},
+    "polushina": {"id": "polushina", "name": "Ирина Полушина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/polushina.webp", "phone": "+7 902 329-73-05", "tel": "+79023297305", "url": "agent-polushina.html"},
+    "retina": {"id": "retina", "name": "Татьяна Ретина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/retina.webp", "phone": "+7 902 325-25-53", "tel": "+79023252553", "url": "agent-retina.html"},
+    "romanova": {"id": "romanova", "name": "Наталья Романова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/romanova.webp", "phone": "+7 919 418-18-05", "tel": "+79194181805", "url": "agent-romanova.html"},
+    "smirnova": {"id": "smirnova", "name": "Нина Смирнова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/smirnova.webp", "phone": "+7 987 712-12-15", "tel": "+79877121215", "url": "agent-smirnova.html"},
+    "sredina": {"id": "sredina", "name": "Анна Средина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/sredina.webp", "phone": "+7 987 724-91-58", "tel": "+79877249158", "url": "agent-sredina.html"},
+    "teterina": {"id": "teterina", "name": "Ирина Тетерина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/teterina.webp", "phone": "+7 917 704-74-87", "tel": "+79177047487", "url": "agent-teterina.html"},
+    "unzhakova": {"id": "unzhakova", "name": "Ирина Унжакова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/unzhakova.webp", "phone": "+7 987 702-48-24", "tel": "+79877024824", "url": "agent-unzhakova.html"},
+    "shtoyko": {"id": "shtoyko", "name": "Константин Штойко", "role": "Специалист по недвижимости", "photo": "assets/img/agents/shtoyko.webp", "phone": "+7 927 879-31-71", "tel": "+79278793171", "url": "agent-shtoyko.html"},
+    "yagovkina": {"id": "yagovkina", "name": "Ольга Яговкина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/yagovkina.webp", "phone": "+7 937 939-63-05", "tel": "+79379396305", "url": "agent-yagovkina.html"},
+    "yalalieva": {"id": "yalalieva", "name": "Альфия Ялалиева", "role": "Специалист по недвижимости", "photo": "assets/img/agents/yalalieva.webp", "phone": "+7 987 710-75-82", "tel": "+79877107582", "url": "agent-yalalieva.html"},
+    "alimova-na": {"id": "alimova-na", "name": "Наталья Алимова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/alimova-na.webp", "phone": "+7 967 757-96-09", "tel": "+79677579609", "url": "agent-alimova-na.html"},
+    "bruhal": {"id": "bruhal", "name": "Елена Брухаль", "role": "Специалист по недвижимости", "photo": "assets/img/agents/bruhal.webp", "phone": "+7 902 744-11-00", "tel": "+79027441100", "url": "agent-bruhal.html"},
+    "engisaeva": {"id": "engisaeva", "name": "Ольга Енгисаева", "role": "Специалист по недвижимости", "photo": "assets/img/agents/engisaeva.webp", "phone": "+7 964 864-64-46", "tel": "+79648646446", "url": "agent-engisaeva.html"},
+    "kuklina": {"id": "kuklina", "name": "Ольга Куклина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/kuklina.webp", "phone": "+7 917 713-20-28", "tel": "+79177132028", "url": "agent-kuklina.html"},
+    "ladina": {"id": "ladina", "name": "Алия Ладина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/ladina.webp", "phone": "+7 917 712-79-80", "tel": "+79177127980", "url": "agent-ladina.html"},
+    "oleshkina": {"id": "oleshkina", "name": "Татьяна Олешкина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/oleshkina.webp", "phone": "+7 902 326-88-58", "tel": "+79023268858", "url": "agent-oleshkina.html"},
+    "orekhova": {"id": "orekhova", "name": "Татьяна Орехова", "role": "Специалист по недвижимости", "photo": "assets/img/agents/orekhova.webp", "phone": "+7 917 710-71-76", "tel": "+79177107176", "url": "agent-orekhova.html"},
+    "rozhenkov": {"id": "rozhenkov", "name": "Михаил Роженков", "role": "Специалист по недвижимости", "photo": "assets/img/agents/rozhenkov.webp", "phone": "+7 902 735-43-73", "tel": "+79027354373", "url": "agent-rozhenkov.html"},
+    "fedkina": {"id": "fedkina", "name": "Наталия Федькина", "role": "Специалист по недвижимости", "photo": "assets/img/agents/fedkina.webp", "phone": "+7 902 430-30-88", "tel": "+79024303088", "url": "agent-fedkina.html"},
   };
 
   // Контакт офиса — для объектов без сопоставленного агента и для ручных разделов (дома, ЖК).
@@ -354,5 +388,14 @@
   complexes.forEach((c) => { if (!c.geo && GEO[c.district]) c.geo = GEO[c.district]; });
   complexes.forEach((c) => { c.poi = (c.poi || []).map(([type, name, walk, d]) => ({ type, name, walk, geo: c.geo ? [c.geo[0] + d[0], c.geo[1] + d[1]] : null })); });
 
-  window.PL_DATA = { objects, complexes, projects, agents, office, districts: Object.keys(GEO) };
+  // Объекты из CRM: crm-list.js (карточки) и crm-details.js (все фото и полный текст, только на странице объекта).
+  // PLACEHOLDER: демо-объекты выше показываются, только если файлов импорта нет.
+  const pics = (o) => {
+    const v = o.video && (o.video.match(/rutube\.ru\/video\/([\w-]+)/) || [])[1];
+    const list = [...(o.photos || []).map((u) => ({ s: u, l: u, alt: '' })), ...(o.plans || []).map((u) => ({ s: u, l: u, alt: 'Планировка' }))];
+    if (v && list.length) list.splice(1, 0, { video: `https://rutube.ru/play/embed/${v}`, s: list[0].s, l: list[0].l, alt: 'Видео об объекте' });
+    return list;
+  };
+  const real = window.PL_CRM && window.PL_CRM.objects.map((o) => { const full = { ...o, ...(window.PL_CRM_FULL || {})[o.id] }; return { ...full, images: pics(full) }; });
+  window.PL_DATA = { objects: real || objects, complexes, projects, agents, office, districts: Object.keys(GEO) };
 })();

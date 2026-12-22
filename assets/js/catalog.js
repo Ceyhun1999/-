@@ -15,6 +15,7 @@
   const num = (n) => Number(n).toLocaleString('ru-RU');
   const rub = (n) => `${num(n)} ₽`;
   const m2 = (n) => `${String(n).replace('.', ',')} м²`;
+  const sot = (n) => `${String(n).replace('.', ',')} сот.`;
   const plural = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b >= 2 && b <= 4 ? 1 : 2]; };
   const digits = (v) => Number(String(v || '').replace(/\D/g, '')) || 0;
 
@@ -29,8 +30,8 @@
   function titleOf(o) {
     if (isFlat(o)) return o.type === 'new' && o.rooms ? `${roomsLong(o.rooms)} в новом доме` : roomsLong(o.rooms);
     if (o.type === 'room') return o.roomsTotal ? `Комната в ${o.roomsTotal}-комнатной квартире` : 'Комната';
-    if (o.type === 'house') return o.land ? 'Дом с участком' : 'Дом';
-    if (o.type === 'land') return `Участок ${o.land} сот.`;
+    if (o.type === 'house') return `${o.kind || 'Дом'}${o.land ? ' с участком' : ''}`;
+    if (o.type === 'land') return o.land ? `Участок ${sot(o.land)}` : 'Участок';
     if (o.type === 'banya') return o.land ? 'Баня с участком' : 'Баня';
     if (o.type === 'commercial') return o.purpose || 'Коммерческое помещение';
     if (o.type === 'garage') return 'Гараж';
@@ -38,16 +39,16 @@
   }
   // Название страницы по ТЗ собирается из адреса и этажа
   const fullTitle = (o) => {
-    const base = isFlat(o) ? roomsLong(o.rooms) : o.type === 'room' ? 'Комната' : o.type === 'house' ? 'Дом' : o.type === 'banya' ? 'Баня' : o.type === 'commercial' ? (o.purpose || 'Коммерческое помещение') : o.type === 'garage' ? 'Гараж' : 'Участок';
-    const where = (o.type === 'land' || o.type === 'house' || o.type === 'banya') && o.city && o.city !== 'Йошкар-Ола' && o.address === o.city ? o.city : o.address;
+    const base = isFlat(o) ? roomsLong(o.rooms) : o.type === 'room' ? 'Комната' : o.type === 'house' ? (o.kind || 'Дом') : o.type === 'banya' ? 'Баня' : o.type === 'commercial' ? (o.purpose || 'Коммерческое помещение') : o.type === 'garage' ? 'Гараж' : 'Участок';
+    const where = o.city && o.city !== 'Йошкар-Ола' && o.address !== o.city ? `${o.city}, ${o.address}` : o.address;
     return `${base}, ${where}${o.floor ? `, ${o.floor} этаж` : ''}`;
   };
   function paramsOf(o) {
     const p = [];
     if (isFlat(o)) { p.push(o.rooms === 0 ? 'студия' : `${o.rooms}-комн.`); if (o.area) p.push(m2(o.area)); if (o.floor) p.push(`${o.floor}/${o.floors} этаж`); }
     if (o.type === 'room') { p.push('комната'); if (o.area) p.push(m2(o.area)); if (o.floor) p.push(`${o.floor}/${o.floors} этаж`); }
-    if (o.type === 'house') { if (o.area) p.push(m2(o.area)); if (o.land) p.push(`участок ${o.land} сот.`); if (o.floors) p.push(`${o.floors} ${plural(o.floors, ['этаж', 'этажа', 'этажей'])}`); }
-    if (o.type === 'land') { p.push(`${o.land} сот.`); if (o.landUse) p.push(o.landUse); }
+    if (o.type === 'house') { if (o.area) p.push(m2(o.area)); if (o.land) p.push(`участок ${sot(o.land)}`); if (o.floors) p.push(`${o.floors} ${plural(o.floors, ['этаж', 'этажа', 'этажей'])}`); }
+    if (o.type === 'land') { if (o.land) p.push(sot(o.land)); if (o.landUse) p.push(o.landUse); }
     if (o.type === 'banya') { if (o.area) p.push(m2(o.area)); if (o.land) p.push(`участок ${o.land} сот.`); if (o.material) p.push(o.material.toLowerCase()); }
     if (o.type === 'commercial') { if (o.area) p.push(m2(o.area)); if (o.floor) p.push(`${o.floor}/${o.floors} этаж`); }
     if (o.type === 'garage') { if (o.area) p.push(m2(o.area)); if (o.material) p.push(o.material.toLowerCase()); }
@@ -55,10 +56,10 @@
   }
   const cityOf = (o) => o.city || 'Йошкар-Ола';
   const addressOf = (o) => (o.city && o.city !== 'Йошкар-Ола' && o.address === o.city ? o.city : `${cityOf(o)}, ${o.address}`);
-  /* ВРЕМЕННО (до уточнения у клиента): внутренние страницы домов, участков, бань и ЖК скрыты.
+  /* Страницы домов, участков, коммерции и гаражей открыты: поля приходят из CRM (импорт 2026-12-21).
      Карточки этих типов открывают форму заявки «Узнать подробнее» вместо перехода; разметка страницы ЖК
      сохранена в complex.html внутри <template>, логика — в initComplex. Чтобы вернуть страницу — поставить true. */
-  const DETAIL = { flat: true, room: true, new: true, house: false, land: false, banya: false, commercial: false, garage: false, zhk: true, project: true };
+  const DETAIL = { flat: true, room: true, new: true, house: true, land: true, banya: false, commercial: true, garage: true, zhk: true, project: true };
   const objUrl = (o) => `object.html?id=${encodeURIComponent(o.id)}`;
   const objRef = (o) => `${fullTitle(o)}, ${rub(o.price)} (${o.id})`;
   // Карточка целиком — ссылка: на страницу объекта или, если страница пока скрыта, — на форму заявки
@@ -103,8 +104,8 @@
     const media = imgs.length
       ? `<div class="obj-media relative aspect-[4/3] overflow-hidden bg-line" data-gallery>
           ${imgs.map((im, i) => (i === 0
-            ? `<img src="${im.s}" srcset="${im.s} 640w, ${im.l} 1280w" sizes="(min-width:1280px) 300px, (min-width:768px) 45vw, 90vw" alt="${esc(im.alt)}" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">`
-            : `<img data-g="${i}" src="${im.s}" alt="" loading="lazy" decoding="async">`)).join('')}
+            ? `<img src="${im.s}"${im.s === im.l ? '' : ` srcset="${im.s} 640w, ${im.l} 1280w" sizes="(min-width:1280px) 300px, (min-width:768px) 45vw, 90vw"`} alt="${esc(im.alt || titleOf(o))}" data-g="0" class="h-full w-full object-cover is-on" loading="lazy" decoding="async" width="640" height="427">`
+            : `<img data-g="${i}" data-src="${im.s}" alt="">`)).join('')}
           ${imgs.length > 1 ? `<span class="obj-segs" aria-hidden="true">${'<i></i>'.repeat(imgs.length)}</span>` : ''}
           <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-[12px] font-semibold text-ink">${badge}</span>
         </div>`
@@ -150,7 +151,7 @@
   const pinOpts = { iconLayout: 'default#image', iconImageHref: PIN, iconImageSize: [44, 58], iconImageOffset: [-22, -58] };
   const mapIds = { n: 0 };
   // points: [{ center, title, address, html? }]. onReady(map, ymaps) — для дополнительной настройки
-  function mountMap(box, { points, address, zoom = 15, onReady }) {
+  function mountMap(box, { points, address, zoom = 15, cluster = false, onReady }) {
     if (!box) return null;
     const pts = points.filter((p) => p.center);
     if (!pts.length) { box.remove(); return null; }
@@ -162,7 +163,8 @@
     const addPoints = (list) => {
       state.collection.removeAll();
       state.map.container.fitToViewport(); // контейнер мог изменить размер (фильтр инфраструктуры на странице ЖК)
-      list.filter((p) => p.center).forEach((p) => state.collection.add(new state.ymaps.Placemark(p.center, { balloonContent: p.html || `${esc(p.title)}<br>${esc(p.address)}`, hintContent: p.title }, p.preset ? { preset: p.preset } : pinOpts)));
+      const marks = list.filter((p) => p.center).map((p) => new state.ymaps.Placemark(p.center, { balloonContentBody: p.html || `${esc(p.title)}<br>${esc(p.address)}`, clusterCaption: esc(p.title), hintContent: esc(p.title) }, p.preset ? { preset: p.preset } : pinOpts));
+      if (cluster) state.collection.add(marks); else marks.forEach((m) => state.collection.add(m));
       if (list.length > 1) state.map.setBounds(state.collection.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
       else if (list.length === 1) state.map.setCenter(list[0].center, zoom);
     };
@@ -173,7 +175,10 @@
       state.map = new ymaps.Map(el, { center: pts[0].center, zoom });
       ['geolocationControl', 'searchControl', 'trafficControl', 'typeSelector', 'fullscreenControl', 'rulerControl'].forEach((c) => state.map.controls.remove(c));
       state.map.behaviors.disable('scrollZoom');
-      state.collection = new ymaps.GeoObjectCollection();
+      // В каталоге меток много: близкие собираются в кружок с числом, по клику карта приближается
+      state.collection = cluster
+        ? new ymaps.Clusterer({ preset: 'islands#invertedDarkGreenClusterIcons', gridSize: 80, clusterDisableClickZoom: false })
+        : new ymaps.GeoObjectCollection();
       state.map.geoObjects.add(state.collection);
       addPoints(pts);
       onReady?.(state);
@@ -252,7 +257,7 @@
   // Список характеристик с иконками (как в макете): пустые значения не выводятся
   const specList = (rows) => {
     const r = rows.filter((x) => x && x[2] !== null && x[2] !== undefined && x[2] !== '' && x[2] !== false);
-    return r.length ? `<ul class="od-spec">${r.map(([ic, k, v]) => `<li><span class="od-spec-ic">${ICON[ic] || ICON.check}</span><span class="od-spec-k">${esc(k)}</span><span class="od-spec-v">${esc(v)}</span></li>`).join('')}</ul>` : '';
+    return r.length ? `<ul class="od-spec">${r.map(([ic, k, v]) => `<li${String(v).length > 28 ? ' class="is-long"' : ''}><span class="od-spec-ic">${ICON[ic] || ICON.check}</span><span class="od-spec-k">${esc(k)}</span><span class="od-spec-v">${esc(v)}</span></li>`).join('')}</ul>` : '';
   };
   const featHTML = (features = [], nearby = [], title = 'Об объекте') => [
     features.length ? `<div><h3 class="od-h3">${esc(title)}</h3><ul class="od-list">${features.map((f) => `<li>${ICON.check}${esc(f)}</li>`).join('')}</ul></div>` : '',
@@ -379,8 +384,8 @@
       if (f.rooms.length && applies.rooms(st.type)) { if (!isFlat(o)) return false; if (!roomOk(o.rooms, f)) return false; }
       if ((f.af || f.at) && applies.area(st.type)) { if (!o.area) return false; if (f.af && o.area < f.af) return false; if (f.at && o.area > f.at) return false; }
       if ((f.lf || f.lt) && applies.land(st.type)) { if (!o.land) return false; if (f.lf && o.land < f.lf) return false; if (f.lt && o.land > f.lt) return false; }
-      if (f.nf && applies.floor(st.type) && o.floor === 1) return false;
-      if (f.nl && applies.floor(st.type) && o.floor && o.floor === o.floors) return false;
+      if (f.nf && applies.floor(st.type) && !(o.floor > 1)) return false;
+      if (f.nl && applies.floor(st.type) && (!o.floor || o.floor === o.floors)) return false;
       return true;
     };
     // Цена/площадь элемента для сортировки (у ЖК — по подходящим квартирам)
@@ -427,7 +432,13 @@
       if (pages < 2 || st.view === 'map') { pager.innerHTML = ''; return; }
       const btn = (p, label, cur, dis, aria) => `<button type="button" class="cat-page${cur ? ' is-current' : ''}" data-page="${p}" ${cur ? 'aria-current="page"' : ''} ${dis ? 'disabled' : ''} aria-label="${aria || `Страница ${p}`}">${label}</button>`;
       let h = btn(st.page - 1, ICON.prev, false, st.page === 1, 'Предыдущая страница');
-      for (let p = 1; p <= pages; p += 1) h += btn(p, p, p === st.page);
+      // Много страниц: первая, последняя и соседние с текущей
+      let last = 0;
+      for (let p = 1; p <= pages; p += 1) {
+        if (p !== 1 && p !== pages && Math.abs(p - st.page) > 1) continue;
+        if (p - last > 1) h += '<span class="cat-page-gap" aria-hidden="true">…</span>';
+        h += btn(p, p, p === st.page); last = p;
+      }
       h += btn(st.page + 1, ICON.next, false, st.page === pages, 'Следующая страница');
       pager.innerHTML = h;
     };
@@ -454,8 +465,8 @@
     const renderMap = (list, f) => {
       const pts = list.filter((x) => x.geo).map((x) => pointOf(x, f));
       const noGeo = list.length - pts.length;
-      $('[data-cat-map-note]').textContent = `${pts.length ? `На карте ${pts.length} ${plural(pts.length, ['точка', 'точки', 'точек'])}: метка стоит в районе объекта, точный адрес сообщит специалист.` : ''}${noGeo ? ` У ${noGeo} ${plural(noGeo, ['объекта', 'объектов', 'объектов'])} координаты не указаны.` : ''}`;
-      if (!catMap) catMap = mountMap($('[data-map]', mapBox), { points: pts, address: 'Йошкар-Ола', zoom: 12 });
+      $('[data-cat-map-note]').textContent = `${pts.length ? `На карте ${pts.length} ${plural(pts.length, ['точка', 'точки', 'точек'])}.` : ''}${noGeo ? ` У ${noGeo} ${plural(noGeo, ['объекта', 'объектов', 'объектов'])} координаты не указаны.` : ''}`;
+      if (!catMap) catMap = mountMap($('[data-map]', mapBox), { points: pts, address: 'Йошкар-Ола', zoom: 12, cluster: true });
       else catMap.setPoints(pts);
     };
 
@@ -617,11 +628,12 @@
       o.area && ['area', o.type === 'house' ? 'Площадь дома' : o.type === 'banya' ? 'Площадь бани' : 'Общая площадь', m2(o.area)],
       o.living && ['area', 'Жилая площадь', m2(o.living)],
       o.kitchen && ['area', 'Площадь кухни', m2(o.kitchen)],
-      o.land && ['land', 'Участок', `${o.land} сот.`],
+      o.land && ['land', 'Участок', sot(o.land)],
       o.landUse && ['land', 'Назначение земли', o.landUse],
       o.floor && ['floor', 'Этаж', `${o.floor} из ${o.floors}`],
       o.type === 'house' && o.floors && ['floor', 'Этажей', o.floors],
       o.renovation && ['brush', 'Тип ремонта', o.renovation],
+      o.ceiling && ['wall', 'Высота потолков', `${String(o.ceiling).replace('.', ',')} м`],
       o.balcony && ['balcony', 'Балкон', o.balcony],
       o.bathroom && ['bath', 'Санузел', o.bathroom],
       o.view && ['eye', 'Вид из окон', o.view],
@@ -642,7 +654,7 @@
 
     // Расположение: город, регион, район, адрес + карта
     $('[data-obj-loc]').innerHTML = specList([
-      ['pin', 'Город', cityOf(o)],
+      ['pin', /^(д|с|п|пос|пгт|СНТ|СТ|территория)\.?\s/i.test(cityOf(o)) ? 'Населённый пункт' : 'Город', cityOf(o)],
       o.region && ['pin', 'Регион', o.region],
       o.district && ['pin', 'Район', o.district],
       ['pin', 'Адрес', o.address],
@@ -650,7 +662,7 @@
     const mapBox = $('[data-obj-map-sec] [data-map]');
     if (o.geo) mountMap(mapBox, { points: [{ center: o.geo, title, address: addressOf(o) }], address: addressOf(o) });
     else { mapBox.innerHTML = '<div class="od-map-ph"><p>Координаты объекта не указаны</p></div>'; $('.od-maplink')?.remove(); }
-    $('[data-obj-map-note]').textContent = o.geo ? 'На карте показан район объекта. Точный адрес сообщит специалист.' : '';
+    $('[data-obj-map-note]').textContent = '';
 
     // Описание со сворачиванием длинного текста
     if (o.text) {
@@ -667,7 +679,7 @@
     } else $('[data-obj-desc-sec]').remove();
 
     // Похожие: тот же вид недвижимости, ближе по цене
-    const group = (x) => (isFlat(x) ? 'flat' : x.type === 'room' ? 'room' : x.type === 'banya' ? 'banya' : 'house');
+    const group = (x) => (isFlat(x) ? 'flat' : x.type);
     const sim = D.objects.filter((x) => x.id !== o.id && group(x) === group(o)).sort((a, b) => Math.abs(a.price - o.price) - Math.abs(b.price - o.price)).slice(0, 8);
     if (sim.length) {
       const strip = $('[data-obj-similar]');
